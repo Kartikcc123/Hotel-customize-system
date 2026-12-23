@@ -1,171 +1,154 @@
-# Hotel Customize System (AtithiOS)
+# AtithiOS — Hotel Customize System
 
-A full-stack, no-code **Hotel Website Customization & Hospitality Management System** that lets you build, style, and redesign any hotel website independently — **without changing a single line of code**.
+A full-stack hospitality platform for building, customizing, and operating hotel properties without a separate frontend or backend setup.
 
-Switch across authentic design themes inspired by **all 36 Indian States & Union Territories** (Rajasthan, Gujarat, Kerala, Goa, Himachal Pradesh, Punjab, Tamil Nadu, Maharashtra, West Bengal, Jammu & Kashmir, and more), customize page layouts, sections, text, images, colors, and typography, and manage reservations, rooms, dining, and guest CRM from a private Admin Studio.
+**Live demo:** https://hotel-customize-system.onrender.com/
 
-**Live Demo:** https://hotel-customize-system.onrender.com/
+AtithiOS combines a no-code visual website builder, a 36-state Indian regional theme engine, direct reservations, guest management, property operations, and optional Gemini AI tools in one React and Express application.
 
----
+## Overview
 
-## Key Features
+AtithiOS gives hotel teams a private Admin Studio and a responsive public storefront from the same application. Administrators can configure branding, pages, themes, rooms, inventory, bookings, guests, offers, and staff roles; guests can browse properties, check availability, make reservations, and use AI-assisted experiences.
 
-### 1. All-India 36-State Cultural Design Engine
-- Choose from **36 regional theme presets** covering every Indian State & Union Territory — each bringing authentic regional color palettes, architectural motifs (Jharokha, Bandhani, Nalukettu, Azulejo, Phulkari, Kath-Kuni, Kolam, Warli, Terracotta, Kalamkari, and more), typography, and cultural storytelling.
-- Customize colors, display/body fonts, border radius, button/card styles, and per-page theme overrides with **live Desktop, Tablet, Mobile, and 3D previews**.
-- Save custom theme presets, duplicate themes, or reset to regional defaults anytime.
+## Highlights
 
-### 2. No-Code Drag-and-Drop Visual Website Builder
-- Manage **20 built-in hospitality pages** (Home, About, Rooms & Suites, Room Details, Booking, Dining, Facilities, Cultural Experiences, Nearby Attractions, Gallery, Offers, Weddings, Conferences, Travel Journal, Contact, FAQs, Booking Confirmation, and Policy pages) plus create unlimited **custom landing pages**.
-- Add, reorder (drag & drop), duplicate, hide, or delete **24 modular section types** (Hero Banner, Quick Booking Bar, Image Slider, Video Feature, Welcome Editorial, Rooms Grid, 3D Architecture Tour, Dining, Pool & Spa, Cultural Experiences, Packages, Testimonials, Awards, Gallery, Google Map, Newsletter, and more).
-- Edit every headline, subtitle, paragraph, button label, and display image directly from the studio.
-- Full **Draft → Publish Live** workflow with **Version History & 1-Click Rollback**.
-
-### 3. Instant Global Hotel Name & City Sync
-- Change your **Hotel Name** or **City** from the Dashboard, Settings, or Regional Design Studio, and the system automatically replaces the old name/city across the **entire website**: header wordmark, footer & copyright, homepage hero, address & tagline, all 20 pages, map titles, invoices, browser tab title, and SEO metadata.
-
-### 4. Responsive Performance-First Storefront
-- Designed for fast load times with Vite production bundling and responsive layouts across **mobile, tablet, and desktop**.
-- Clean mobile header with a dedicated slide-down navigation drawer housing links, language selector, property switcher, and AI Concierge.
-- Responsive slide-over sidebar in Admin Studio for managing properties on phones and tablets.
-
-### 5. Interactive 3D Architecture & Maps
-- **3D Architectural Viewer (Three.js):** Guests can orbit regional hotel pavilions (Rajputana Palace, Kerala Nalukettu, Goan Coastal Villa, Himalayan Chalet, Heritage Courtyard), toggle Golden/Morning/Twilight lighting, and slide a roof cutaway to inspect interiors.
-- **Google Maps Platform Integration:** Interactive property map, nearby places search, and AI-grounded local attraction guide.
-
-### 6. End-to-End Hotel Operations, Booking Engine & CRM
-- **Direct Booking Engine:** Live atomic room-inventory check, seasonal/weekend dynamic pricing, coupon codes, multiple payment options (Razorpay, UPI, Card, Net Banking, Pay at Hotel), and printable GST tax invoices.
-- **Operations Modules:** Room Management, Booking Management, Reservations Calendar, Front Desk, Housekeeping Board, Restaurant & In-Room Dining Desk.
-- **CRM & Growth:** Multi-segment Guest CRM, Event/Wedding/Corporate Lead Pipeline, Offers & Coupons, Marketing Automations, Guest Reviews Moderation, Revenue Analytics (ADR, RevPAR, Occupancy) with CSV export, and Role-Based Staff Permissions.
-- **Multi-Property SaaS Support:** Launch and manage multiple hotels from one Admin Studio via the New Property Onboarding Wizard.
-
-### 7. Integrated Gemini AI Studio (Optional)
-- Guest-facing **AI Suite Matcher** & **AI Concierge** (with optional live web search grounding).
-- Admin **AI Copywriter**, **Media Studio** (image/video generation & photo analysis), **Revenue Strategy Advisor**, and **Autonomous Market Deep Research**.
-
----
+- **No-code visual builder** — edit 20 hospitality pages and modular sections with live desktop, tablet, and mobile previews.
+- **36 regional themes** — switch among design presets inspired by Indian states and Union Territories with regional palettes, motifs, typography, and layout styling.
+- **Global identity sync** — update a hotel name or city once and propagate it across pages, metadata, maps, invoices, and browser titles.
+- **Direct booking engine** — check room availability atomically, calculate seasonal and weekend pricing, apply coupons, accept multiple payment options, and generate GST tax invoices.
+- **Hospitality operations** — manage rooms, reservations, the front desk, housekeeping, restaurant and in-room dining, leads, offers, reviews, and staff permissions.
+- **Multi-property support** — onboard and switch between multiple hotels from a single Admin Studio.
+- **Revenue intelligence** — track ADR, RevPAR, occupancy, guest segments, and export operational data.
+- **Interactive experiences** — explore Three.js hotel architecture scenes and Google Maps-based property and attraction views.
+- **Optional Gemini AI** — use an AI suite matcher, concierge, copywriter, media tools, revenue advisor, and grounded research features.
+- **Draft-to-publish workflow** — preview changes before publishing, retain version history, and roll back from the Admin Studio.
 
 ## Tech Stack
 
-| Layer | Technologies |
+| Area | Technology |
 | --- | --- |
-| **Frontend** | React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide Icons, Recharts |
-| **3D & Maps** | Three.js (`three`), `@vis.gl/react-google-maps` |
-| **Backend** | Node.js, Express 4, Zod, `tsx` |
-| **Database** | MongoDB (`mongodb`) with automatic local persistent document-store fallback when `MONGODB_URI` is not set |
-| **Auth** | Signed JWT sessions (`jose`), salted password hashing, optional Google OAuth |
-| **AI** | Google GenAI SDK (`@google/genai`) |
-| **Build & Hosting** | Vite 8, hosted on [Render](https://render.com) |
+| Frontend | React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide React, Recharts |
+| 3D and maps | Three.js, `@vis.gl/react-google-maps` |
+| Backend | Node.js, Express 4, Zod |
+| Data | MongoDB 8 or the built-in persistent local document store |
+| Authentication | Signed JWT sessions with `jose`, salted `scrypt` passwords, and optional Google OAuth |
+| AI | Google Gen AI SDK |
+| Tooling | Vite 8, `tsx`, TypeScript 7 |
 
----
-
-## Project Structure
+## Application Structure
 
 ```text
-Hotel-customize-system/
-├── server.ts                         # Express API, auth routes, booking engine, AI routes & SPA server
+.
+├── server.ts                 # Express API, authentication, booking, AI routes, and SPA serving
 ├── server/
-│   ├── ai.ts                         # Gemini AI integrations
-│   ├── auth.ts                       # JWT session & password/OAuth helpers
-│   └── db.ts                         # MongoDB + local JSON document-store abstraction
+│   ├── ai.ts                 # Gemini AI integrations
+│   ├── auth.ts               # Session and password authentication
+│   └── db.ts                 # MongoDB and local document-store adapter
 ├── src/
-│   ├── App.tsx                       # Storefront (/) and private Admin Studio (/admin) router
+│   ├── App.tsx               # Storefront and Admin Studio routing
 │   ├── components/
-│   │   ├── storefront/               # Public hotel website, booking flow & guest AI drawers
-│   │   ├── admin/                    # 22-module Admin Studio, Regional Design Studio & Visual Builder
-│   │   ├── ThreeArchitectureViewer.tsx
-│   │   ├── HotelMapSection.tsx
-│   │   └── CulturalMotif.tsx
-│   ├── data/
-│   │   ├── regionalThemes.ts         # 36 Indian States & UTs design presets
-│   │   ├── seedData.ts               # Default 20-page hotel templates & demo properties
-│   │   └── i18n.ts                   # 9 Indian language UI labels
-│   ├── lib/
-│   │   ├── api.ts                    # Typed API client
-│   │   └── hotelNameSync.ts          # Global hotel name & city replacement engine
-│   └── types/platform.ts             # Shared TypeScript interfaces
-├── index.html
+│   │   ├── storefront/       # Public website and guest flows
+│   │   └── admin/            # Admin modules and customization studio
+│   ├── data/                 # Regional themes, seed data, and translations
+│   ├── lib/                  # API client and hotel identity synchronization
+│   └── types/                # Shared TypeScript platform types
 ├── vite.config.ts
-└── package.json
+├── package.json
+└── .env.example
 ```
 
----
+## Routes
 
-## Private Admin Panel Access
+| Route | Purpose |
+| --- | --- |
+| `/` | Public hotel storefront |
+| `/admin` | Private Admin Studio |
 
-The Admin Panel is **hidden from the public website** (no admin links or buttons appear in the public header or footer) and is accessible only via its direct URL:
+The Admin Studio is not linked from the public navigation. Open `/admin` directly, then initialize Super Admin credentials on the first launch or configure `ADMIN_PASSCODE` for server-side passcode access.
 
-- **Public Website:** `/` (Live: https://hotel-customize-system.onrender.com/)
-- **Admin Studio:** `/admin` (Live: https://hotel-customize-system.onrender.com/admin)
+## Prerequisites
 
-On first launch, visiting `/admin` prompts you to initialize your Super Admin credentials.
-
----
-
-## Local Development
-
-### Prerequisites
-- Node.js `>= 22.14`
+- Node.js 22 or newer
 - npm
+- MongoDB is optional; the application includes a persistent local document-store fallback
+- Google and Gemini credentials are optional unless you enable their integrations
 
-### Installation & Run
+## Run Locally
 
 ```bash
-# 1. Clone the repository
+# Clone and enter the project
 git clone https://github.com/Kartikcc123/Hotel-customize-system.git
 cd Hotel-customize-system
 
-# 2. Install dependencies
+# Install dependencies
 npm install
 
-# 3. Configure environment variables (optional — works out of the box with local storage)
+# Create local environment configuration
 cp .env.example .env
 
-# 4. Start the full-stack dev server (Express + Vite HMR)
+# Start Express and Vite development services
 npm run dev
 ```
 
-Open `http://localhost:3000` for the public storefront and `http://localhost:3000/admin` for the Admin Studio.
+Open:
 
-### Available Scripts
+- Storefront: http://localhost:3000
+- Admin Studio: http://localhost:3000/admin
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Run full-stack server with Vite HMR in development mode |
-| `npm run build` | Build optimized production client bundle into `dist/` |
-| `npm start` | Start production server (`NODE_ENV=production` serves `dist/`) |
-| `npm run lint` | Type-check the entire project with `tsc --noEmit` |
-| `npm run clean` | Remove build artifacts |
-
----
+The server uses `PORT` when set and otherwise listens on port `3000`.
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` (or configure in Render's Environment tab). All external keys are optional — without `MONGODB_URI`, the app runs on a built-in persistent local document store.
+Copy `.env.example` to `.env`. External services are optional unless their corresponding feature is needed.
 
-| Variable | Description |
+| Variable | Required | Purpose |
+| --- | :---: | --- |
+| `PORT` | No | HTTP port; defaults to `3000` |
+| `NODE_ENV` | No | Set to `production` when serving the built application |
+| `APP_URL` | No | Public deployment URL; also used for secure auth cookie behavior |
+| `AUTH_SECRET` | Recommended | High-entropy secret used to sign 7-day admin sessions |
+| `ADMIN_PASSCODE` | No | Server-side passcode for quick admin unlock |
+| `MONGODB_URI` | No | MongoDB Atlas or self-hosted MongoDB connection string |
+| `MONGODB_DB_NAME` | No | Database name; defaults to `atithios_hospitality` |
+| `AUTH_GOOGLE_ID` | No | Google OAuth client ID |
+| `AUTH_GOOGLE_SECRET` | No | Google OAuth client secret |
+| `GEMINI_API_KEY` | No | Google Gemini API key for AI features |
+| `VITE_GOOGLE_MAPS_API_KEY` | No | Browser Google Maps Platform API key |
+| `RAZORPAY_WEBHOOK_SECRET` | No | HMAC secret for Razorpay webhook verification |
+
+> Keep secrets server-side. Only variables prefixed with `VITE_` are intended for browser bundles.
+
+## Available Commands
+
+| Command | Description |
 | --- | --- |
-| `NODE_ENV` | Set to `production` in production deployments |
-| `MONGODB_URI` | MongoDB Atlas / self-hosted URI (falls back to local store if unset) |
-| `MONGODB_DB_NAME` | MongoDB database name (default: `atithios_hospitality`) |
-| `AUTH_SECRET` | High-entropy secret for signing admin JWT sessions |
-| `ADMIN_PASSCODE` | Optional server-side passcode for quick admin unlock |
-| `GEMINI_API_KEY` | Google Gemini API key for AI Concierge, Copywriter & Strategy features |
-| `VITE_GOOGLE_MAPS_API_KEY` | Browser API key for Google Maps Platform |
-| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Optional Google OAuth credentials |
-| `RAZORPAY_WEBHOOK_SECRET` | Optional Razorpay webhook HMAC verification secret |
-| `APP_URL` | Public deployment URL (e.g. `https://hotel-customize-system.onrender.com`) |
+| `npm run dev` | Start the full-stack Express and Vite development server |
+| `npm run build` | Build the optimized frontend into `dist/` |
+| `npm start` | Start the production Express server |
+| `npm run lint` | Run the TypeScript compiler without emitting files |
+| `npm run clean` | Remove generated `dist` and `server.js` files |
 
----
+## Data Storage
 
-## Deploying on Render
+AtithiOS initializes seeded demo hotel data on startup. When `MONGODB_URI` is configured, the application uses MongoDB. Otherwise, it uses a MongoDB-compatible local persistent document store so development and self-hosting remain usable without an external database.
 
-1. Connect this GitHub repository to a **Web Service** on [Render](https://render.com).
-2. Configure the service commands:
-   - **Build Command:** `npm install && npm run build`
-   - **Start Command:** `npm start`
-3. Add Environment Variables:
-   - `NODE_ENV=production`
-   - `AUTH_SECRET=<your-random-secret>`
-   - *(Optional)* `MONGODB_URI`, `GEMINI_API_KEY`, `VITE_GOOGLE_MAPS_API_KEY`, `APP_URL`
-4. Deploy — Render will build `dist/` and boot the full-stack server automatically.
+Set a stable `AUTH_SECRET` in production. Without one, the server generates an ephemeral secret at startup, which invalidates existing sessions after restart.
+
+## Deploy on Render
+
+1. Create a **Web Service** and connect this GitHub repository.
+2. Use `npm install && npm run build` as the build command.
+3. Use `npm start` as the start command.
+4. Set `NODE_ENV=production` and a strong `AUTH_SECRET`.
+5. Add optional variables such as `MONGODB_URI`, `GEMINI_API_KEY`, `VITE_GOOGLE_MAPS_API_KEY`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `APP_URL`.
+6. Deploy and open the assigned Render URL.
+
+For production, configure MongoDB and provider secrets before enabling account or AI workflows. Ensure `APP_URL` matches the externally reachable HTTPS origin.
+
+## Live Demo
+
+https://hotel-customize-system.onrender.com/
+
+## Contributing
+
+Bug reports and pull requests are welcome. For substantial feature proposals, open an issue with the problem, intended behavior, affected modules, and suggested implementation approach.
