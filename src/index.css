@@ -5,13 +5,14 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   body {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     background-color: #faf7f2;
     color: #221814;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3 {

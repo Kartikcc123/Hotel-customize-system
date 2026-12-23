@@ -157,20 +157,20 @@ export const GuestAIDrawers: React.FC<GuestAIDrawersProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/45">
       <div
-        className="w-full max-w-lg h-full flex flex-col border-l shadow-xl overflow-hidden"
+        className="w-full sm:max-w-lg h-[100dvh] flex flex-col border-l shadow-xl overflow-hidden"
         style={{ backgroundColor: theme.colors.background, borderColor: theme.colors.border }}
       >
         {/* Header */}
         <div
-          className="px-6 py-4 border-b flex items-center justify-between"
+          className="px-4 sm:px-6 py-3.5 sm:py-4 border-b flex items-center justify-between gap-3"
           style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
         >
-          <div>
-            <div className="text-xs uppercase tracking-widest" style={{ color: theme.colors.accent }}>
+          <div className="min-w-0">
+            <div className="text-xs uppercase tracking-widest truncate" style={{ color: theme.colors.accent }}>
               {data.hotel.name}
             </div>
             <h3
-              className="text-xl font-medium"
+              className="text-lg sm:text-xl font-medium truncate"
               style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
             >
               Concierge & Smart Suite Finder

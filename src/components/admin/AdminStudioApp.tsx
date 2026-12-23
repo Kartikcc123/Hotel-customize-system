@@ -15,6 +15,7 @@ import {
   Loader2,
   LogOut,
   Mail,
+  Menu,
   MessageSquare,
   Palette,
   Plug,
@@ -27,6 +28,7 @@ import {
   UserCheck,
   Users,
   Utensils,
+  X,
 } from 'lucide-react';
 import { api, type HotelSummary } from '../../lib/api';
 import type { AuthSessionResponse, AuthUser, Hotel, HotelBundle, SitePage } from '../../types/platform';
@@ -157,6 +159,7 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [quickRenameOpen, setQuickRenameOpen] = useState(false);
   const [quickRenameValue, setQuickRenameValue] = useState('');
   const [quickCityValue, setQuickCityValue] = useState('');
@@ -582,15 +585,37 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-900 flex">
-      {/* 260px Sidebar with All 22 Super Admin Modules */}
-      <aside className="w-64 shrink-0 bg-stone-950 text-stone-200 flex flex-col border-r border-stone-800 h-screen sticky top-0">
-        <div className="px-5 py-4 border-b border-stone-800">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-medium">
-            AtithiOS Super Admin
+      {/* Mobile / Tablet Sidebar Backdrop */}
+      {sidebarOpen ? (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      ) : null}
+
+      {/* Responsive Sidebar with All 22 Super Admin Modules */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-stone-950 text-stone-200 flex flex-col border-r border-stone-800 h-[100dvh] transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="px-5 py-4 border-b border-stone-800 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-medium">
+              AtithiOS Super Admin
+            </div>
+            <div className="text-sm font-semibold text-white mt-0.5 truncate">
+              {bundle?.hotel.name || 'Hospitality OS'}
+            </div>
           </div>
-          <div className="text-sm font-semibold text-white mt-0.5 truncate">
-            {bundle?.hotel.name || 'Hospitality OS'}
-          </div>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+            className="lg:hidden p-1.5 rounded text-stone-400 hover:text-white hover:bg-stone-900"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
@@ -606,7 +631,10 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveModule(item.id)}
+                    onClick={() => {
+                      setActiveModule(item.id);
+                      setSidebarOpen(false);
+                    }}
                     className={`w-full px-2.5 py-2 rounded-md text-xs flex items-center gap-2.5 transition-colors ${
                       active
                         ? 'bg-stone-800 text-white font-medium'
@@ -640,14 +668,22 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Multi-Tenant Property Switcher Bar */}
-        <header className="sticky top-0 z-20 bg-white border-b border-stone-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="inline-flex items-center gap-2">
-              <span className="text-stone-500 font-medium">Active Property:</span>
+        <header className="sticky top-0 z-20 bg-white border-b border-stone-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs min-w-0">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open admin menu"
+              className="lg:hidden p-2 border border-stone-300 rounded-md text-stone-700 hover:bg-stone-50"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <label className="inline-flex items-center gap-2 min-w-0">
+              <span className="hidden sm:inline text-stone-500 font-medium">Active Property:</span>
               <select
                 value={activeHotelId}
                 onChange={(e) => onSwitchHotel(e.target.value)}
-                className="px-3 py-1.5 border border-stone-300 rounded-md bg-white font-medium text-stone-900"
+                className="px-2.5 sm:px-3 py-1.5 border border-stone-300 rounded-md bg-white font-medium text-stone-900 max-w-[180px] sm:max-w-[260px] truncate"
               >
                 {hotels.map((h) => (
                   <option key={h.id} value={h.id}>
@@ -659,34 +695,35 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
             <button
               type="button"
               onClick={() => setWizardOpen(true)}
-              className="px-3 py-1.5 border border-stone-300 rounded-md hover:bg-stone-50 inline-flex items-center gap-1 font-medium text-stone-700"
+              className="px-2.5 sm:px-3 py-1.5 border border-stone-300 rounded-md hover:bg-stone-50 inline-flex items-center gap-1 font-medium text-stone-700"
             >
               <Plus className="w-3.5 h-3.5" />
-              New Property
+              <span className="hidden sm:inline">New Property</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs">
+          <div className="flex items-center gap-2 text-xs">
             <button
               type="button"
               onClick={() => setActiveModule('analytics')}
-              className="px-3 py-1.5 border border-amber-300 bg-amber-50 text-amber-900 rounded-md inline-flex items-center gap-1.5 font-medium"
+              className="px-2.5 sm:px-3 py-1.5 border border-amber-300 bg-amber-50 text-amber-900 rounded-md inline-flex items-center gap-1.5 font-medium"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              AI Studio
+              <span className="hidden sm:inline">AI Studio</span>
             </button>
             <button
               type="button"
               onClick={onViewLiveSite}
-              className="px-3.5 py-1.5 bg-stone-900 text-white rounded-md hover:bg-stone-800 inline-flex items-center gap-1.5 font-medium"
+              className="px-3 sm:px-3.5 py-1.5 bg-stone-900 text-white rounded-md hover:bg-stone-800 inline-flex items-center gap-1.5 font-medium"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              View Live Hotel Website
+              <span className="hidden sm:inline">View Live Hotel Website</span>
+              <span className="sm:hidden">Live Site</span>
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-6 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
           {error ? (
             <div className="p-4 bg-red-50 border border-red-200 text-red-800 text-sm rounded-md mb-4">
               {error}

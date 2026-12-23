@@ -189,7 +189,11 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         : 'rounded-md';
 
   const spacingClass = (spacing: PageSection['spacing']) =>
-    spacing === 'compact' ? 'py-10' : spacing === 'airy' ? 'py-20 md:py-24' : 'py-14 md:py-16';
+    spacing === 'compact'
+      ? 'py-8 sm:py-10'
+      : spacing === 'airy'
+        ? 'py-12 sm:py-18 md:py-24'
+        : 'py-10 sm:py-14 md:py-16';
 
   const navigate = (slug: string, roomId?: string) => {
     if (roomId) setSelectedRoomId(roomId);
@@ -273,12 +277,12 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>
-        <div className="p-6 flex-1 flex flex-col">
-          <div className="text-xs uppercase tracking-wider" style={{ color: theme.colors.accent }}>
+        <div className="p-4 sm:p-6 flex-1 flex flex-col">
+          <div className="text-[11px] sm:text-xs uppercase tracking-wider" style={{ color: theme.colors.accent }}>
             {room.category} · {room.sizeSqFt} sq.ft · {room.viewType}
           </div>
           <h3
-            className="text-2xl font-medium mt-1.5"
+            className="text-xl sm:text-2xl font-medium mt-1.5"
             style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
           >
             {localizedName}
@@ -286,7 +290,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
           <p className="text-sm mt-2 line-clamp-2 flex-1 leading-relaxed" style={{ color: theme.colors.muted }}>
             {localizedDesc}
           </p>
-          <div className="mt-4 pt-4 border-t flex items-end justify-between gap-3" style={{ borderColor: theme.colors.border }}>
+          <div className="mt-4 pt-4 border-t flex flex-col sm:flex-row sm:items-end justify-between gap-3" style={{ borderColor: theme.colors.border }}>
             <div>
               <div className="text-xs" style={{ color: theme.colors.muted }}>
                 From
@@ -298,11 +302,11 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => navigate('room-details', room.id)}
-                className={`px-3 py-2 text-xs font-medium uppercase tracking-wider border ${radiusClass}`}
+                className={`flex-1 sm:flex-none px-3 py-2 text-xs font-medium uppercase tracking-wider border text-center ${radiusClass}`}
                 style={{ borderColor: theme.colors.border, color: theme.colors.ink }}
               >
                 {t('view_details')}
@@ -310,7 +314,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
               <button
                 type="button"
                 onClick={() => navigate('booking', room.id)}
-                className={`px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-white ${radiusClass}`}
+                className={`flex-1 sm:flex-none px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-white text-center ${radiusClass}`}
                 style={{ backgroundColor: theme.colors.primary }}
               >
                 {t('reserve_now')}
@@ -343,7 +347,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         return (
           <section
             key={section.id}
-            className="relative min-h-[78vh] flex items-end overflow-hidden"
+            className="relative min-h-[68vh] sm:min-h-[74vh] md:min-h-[78vh] flex items-end overflow-hidden"
             style={{ backgroundColor: '#1a1412' }}
           >
             <img
@@ -361,27 +365,27 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 background: `linear-gradient(to top, ${theme.colors.heroScrim} 15%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.35) 100%)`,
               }}
             />
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-14 md:pb-20 pt-32 text-white">
-              <div className="max-w-3xl space-y-4">
-                <div className="text-xs uppercase tracking-[0.22em] text-amber-200/95">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pb-12 sm:pb-16 md:pb-20 pt-24 sm:pt-28 md:pt-32 text-white">
+              <div className="max-w-3xl space-y-3 sm:space-y-4">
+                <div className="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-amber-200/95">
                   {brandText(section.subtitle) || `${data.hotel.city}, ${data.hotel.state} · ${t('welcome_badge')}`}
                 </div>
                 <h1
-                  className="text-5xl md:text-7xl font-medium leading-[1.03] tracking-tight"
+                  className="text-3xl sm:text-5xl md:text-7xl font-medium leading-[1.06] tracking-tight"
                   style={{ fontFamily: theme.typography.displayFont }}
                 >
                   {brandText(section.title) || data.hotel.name}
                 </h1>
                 {section.body ? (
-                  <p className="text-base md:text-lg text-stone-100/90 max-w-2xl leading-relaxed">
+                  <p className="text-sm sm:text-base md:text-lg text-stone-100/90 max-w-2xl leading-relaxed">
                     {brandText(section.body)}
                   </p>
                 ) : null}
-                <div className="pt-3 flex flex-wrap items-center gap-4">
+                <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                   <button
                     type="button"
                     onClick={() => navigate(section.ctaTarget || 'booking')}
-                    className={`px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white flex items-center gap-2 transition-opacity hover:opacity-90 ${radiusClass}`}
+                    className={`px-6 sm:px-7 py-3 sm:py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90 ${radiusClass}`}
                     style={{ backgroundColor: theme.colors.primary }}
                   >
                     {section.ctaLabel || t('cta_book')}
@@ -390,7 +394,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                   <button
                     type="button"
                     onClick={() => setAiDrawer({ open: true, tab: 'matcher' })}
-                    className={`px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] border border-white/50 text-white hover:bg-white/10 flex items-center gap-2 ${radiusClass}`}
+                    className={`px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-medium uppercase tracking-[0.14em] border border-white/50 text-white hover:bg-white/10 flex items-center justify-center gap-2 ${radiusClass}`}
                   >
                     <Sparkles className="w-4 h-4" />
                     AI Suite Match
@@ -403,9 +407,9 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
 
       case 'booking_widget':
         return (
-          <section key={section.id} className="max-w-6xl mx-auto px-6 -mt-8 relative z-20 mb-10">
+          <section key={section.id} className="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 sm:-mt-8 relative z-20 mb-8 sm:mb-10">
             <div
-              className={`p-5 md:p-6 border shadow-sm ${radiusClass}`}
+              className={`p-4 sm:p-5 md:p-6 border shadow-sm ${radiusClass}`}
               style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
@@ -474,7 +478,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         const currentSlide = slides[sliderIdx % Math.max(1, slides.length)];
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-widest" style={{ color: theme.colors.accent }}>
@@ -509,16 +513,16 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 </div>
               </div>
               {currentSlide ? (
-                <div className={`relative aspect-[16/7] overflow-hidden border ${radiusClass}`} style={{ borderColor: theme.colors.border }}>
+                <div className={`relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[16/7] overflow-hidden border ${radiusClass}`} style={{ borderColor: theme.colors.border }}>
                   <img
                     src={currentSlide.imageUrl || FALLBACK_IMG}
                     alt={currentSlide.title}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/75 to-transparent text-white">
-                    <div className="text-xs uppercase tracking-widest text-amber-200">{currentSlide.subtitle}</div>
-                    <div className="text-2xl mt-0.5" style={{ fontFamily: theme.typography.displayFont }}>
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-gradient-to-t from-black/75 to-transparent text-white">
+                    <div className="text-[11px] sm:text-xs uppercase tracking-widest text-amber-200">{currentSlide.subtitle}</div>
+                    <div className="text-lg sm:text-2xl mt-0.5" style={{ fontFamily: theme.typography.displayFont }}>
                       {currentSlide.title}
                     </div>
                   </div>
@@ -532,9 +536,9 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'video_background':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
               <div
-                className={`relative overflow-hidden p-10 md:p-16 border text-white ${radiusClass}`}
+                className={`relative overflow-hidden p-6 sm:p-10 md:p-16 border text-white ${radiusClass}`}
                 style={{ borderColor: theme.colors.border, backgroundColor: '#191311' }}
               >
                 <img
@@ -563,7 +567,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         const imgRight = section.imagePosition !== 'left';
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div className={`lg:col-span-6 space-y-4 ${imgRight ? '' : 'lg:order-2'}`}>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
@@ -635,7 +639,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'room_categories':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
@@ -667,7 +671,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'architecture_3d':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
@@ -691,7 +695,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 accentColor={theme.colors.accent}
                 propertyName={data.hotel.name}
                 stateName={data.hotel.state}
-                heightClass="h-[500px] md:h-[560px]"
+                heightClass="h-[380px] sm:h-[460px] md:h-[560px]"
               />
             </div>
           </section>
@@ -704,7 +708,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'awards':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-8">
               <div className="max-w-2xl">
                 <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
                   {brandText(section.subtitle) || data.hotel.state}
@@ -765,7 +769,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'offers':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
@@ -850,7 +854,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'testimonials':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-8">
               <div>
                 <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
                   {section.subtitle || 'Verified Guest Reflections'}
@@ -897,7 +901,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'image_gallery':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
@@ -952,7 +956,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       case 'map_location':
         return (
           <section key={section.id} className={spacingClass(section.spacing)} style={{ backgroundColor: sectionBg }}>
-            <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
               <div>
                 <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
                   {brandText(section.subtitle) || `${data.hotel.city}, ${data.hotel.state}`}
@@ -1038,7 +1042,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
   };
 
   const renderPageHeader = (page: SitePage) => (
-    <section className="relative py-20 md:py-28 overflow-hidden" style={{ backgroundColor: '#1d1613' }}>
+    <section className="relative py-14 sm:py-20 md:py-28 overflow-hidden" style={{ backgroundColor: '#1d1613' }}>
       <img
         src={page.heroImage || theme.colors.background}
         alt={page.heroTitle}
@@ -1048,14 +1052,14 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         }}
         className="absolute inset-0 w-full h-full object-cover opacity-45"
       />
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 text-white space-y-3">
-        <div className="text-xs uppercase tracking-[0.2em] text-amber-200">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-10 text-white space-y-2.5 sm:space-y-3">
+        <div className="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-amber-200">
           {data.hotel.name} · {data.hotel.city}, {data.hotel.state}
         </div>
-        <h1 className="text-4xl md:text-6xl font-medium" style={{ fontFamily: theme.typography.displayFont }}>
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-medium" style={{ fontFamily: theme.typography.displayFont }}>
           {brandText(page.heroTitle)}
         </h1>
-        <p className="text-base text-stone-200 max-w-2xl">{brandText(page.heroSubtitle)}</p>
+        <p className="text-sm sm:text-base text-stone-200 max-w-2xl">{brandText(page.heroSubtitle)}</p>
       </div>
     </section>
   );
@@ -1069,7 +1073,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             <React.Fragment key={sec.id}>
               {renderSection(sec)}
               {idx === 3 ? (
-                <div className="max-w-7xl mx-auto px-6 md:px-10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
                   <CulturalDivider
                     motif={theme.motif}
                     primaryColor={theme.colors.primary}
@@ -1088,7 +1092,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14">
             <BookingFlow
               data={data}
               theme={theme}
@@ -1111,7 +1115,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14">
             {lastBooking ? (
               <BookingConfirmationInvoice
                 reservation={lastBooking}
@@ -1156,7 +1160,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
                 {categories.map((cat) => (
@@ -1200,7 +1204,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader({ ...currentPage, heroTitle: room.name, heroSubtitle: `${room.category} · ${room.sizeSqFt} sq.ft · ${room.viewType}`, heroImage: room.images[0] })}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1305,7 +1309,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 space-y-12">
             {data.restaurants.map((venue) => (
               <div
                 key={venue.id}
@@ -1464,7 +1468,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 space-y-6">
             <div className="flex flex-wrap gap-2">
               {folders.map((f) => (
                 <button
@@ -1525,7 +1529,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
       return (
         <div>
           {renderPageHeader(currentPage)}
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 space-y-12">
             {(currentPage.sections || []).map(renderSection)}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-5 space-y-4">
@@ -1684,7 +1688,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         {renderPageHeader(currentPage)}
         <div>{(currentPage.sections || []).map(renderSection)}</div>
         {activeSlug === 'attractions' ? (
-          <div className="max-w-7xl mx-auto px-6 md:px-10 pb-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pb-16">
             <HotelMapSection
               hotelName={data.hotel.name}
               city={data.hotel.city}
@@ -1697,7 +1701,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
           </div>
         ) : null}
         {activeSlug === 'offers' && data.coupons.length > 0 ? (
-          <div className="max-w-7xl mx-auto px-6 md:px-10 pb-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pb-16">
             <div
               className={`p-6 border flex flex-wrap items-center justify-between gap-4 ${radiusClass}`}
               style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
@@ -1741,24 +1745,24 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         fontFamily: theme.typography.bodyFont,
       }}
     >
-      {/* Slim Utility Bar: Multi-Property Switcher, 9-Language Selector & AI Concierge */}
+      {/* Desktop & Tablet Slim Utility Bar (Hidden on mobile — controls move cleanly into mobile menu drawer) */}
       {!previewMode ? (
         <div
-          className="border-b text-xs"
+          className="hidden md:block border-b text-xs"
           style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-10 py-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-medium tracking-wide" style={{ color: theme.colors.muted }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-2 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 min-w-0">
+              <span className="font-medium tracking-wide truncate" style={{ color: theme.colors.muted }}>
                 {data.hotel.city}, {data.hotel.state} · {data.hotel.category}
               </span>
               {hotels.length > 1 ? (
-                <label className="inline-flex items-center gap-1.5" style={{ color: theme.colors.muted }}>
+                <label className="inline-flex items-center gap-1.5 shrink-0" style={{ color: theme.colors.muted }}>
                   <span>Property:</span>
                   <select
                     value={data.hotel.id}
                     onChange={(e) => onSwitchHotel(e.target.value)}
-                    className="bg-transparent font-medium underline cursor-pointer"
+                    className="bg-transparent font-medium underline cursor-pointer max-w-[210px] truncate"
                     style={{ color: theme.colors.ink }}
                   >
                     {hotels.map((h) => (
@@ -1770,9 +1774,9 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 </label>
               ) : null}
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 shrink-0">
               <label className="inline-flex items-center gap-1.5" style={{ color: theme.colors.muted }}>
-                <Globe className="w-3.5 h-3.5" />
+                <Globe className="w-3.5 h-3.5 shrink-0" />
                 <select
                   aria-label="Language"
                   value={language}
@@ -1791,10 +1795,10 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
               <button
                 type="button"
                 onClick={() => setAiDrawer({ open: true, tab: 'concierge' })}
-                className="inline-flex items-center gap-1.5 font-medium hover:opacity-75"
+                className="inline-flex items-center gap-1.5 font-medium hover:opacity-75 whitespace-nowrap"
                 style={{ color: theme.colors.primary }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 AI Concierge
               </button>
             </div>
@@ -1811,20 +1815,22 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
           backdropFilter: 'blur(8px)',
         }}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-10 h-18 py-3 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Wordmark */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-2.5 sm:py-3 flex items-center justify-between gap-3 md:gap-6">
+          {/* Zone 1: Responsive Single-line Wordmark */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-left"
+            className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 lg:flex-none text-left"
           >
-            <CulturalArchBadge
-              motif={theme.motif}
-              primaryColor={theme.colors.primary}
-              accentColor={theme.colors.accent}
-            />
+            <span className="shrink-0">
+              <CulturalArchBadge
+                motif={theme.motif}
+                primaryColor={theme.colors.primary}
+                accentColor={theme.colors.accent}
+              />
+            </span>
             <span
-              className="text-xl md:text-2xl font-semibold tracking-tight whitespace-nowrap"
+              className="text-base sm:text-xl md:text-2xl font-semibold tracking-tight truncate"
               style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
             >
               {data.hotel.brand.logoText || data.hotel.name}
@@ -1898,12 +1904,12 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             </div>
           </nav>
 
-          {/* Zone 3: Single Primary Book Stay CTA + Mobile Menu Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Single Primary Book Stay CTA + Mobile/Tablet Menu Toggle */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => navigate('booking')}
-              className={`px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white whitespace-nowrap transition-opacity hover:opacity-90 ${radiusClass}`}
+              className={`px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white whitespace-nowrap transition-opacity hover:opacity-90 ${radiusClass}`}
               style={{ backgroundColor: theme.colors.primary }}
             >
               {t('cta_book')}
@@ -1912,31 +1918,119 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation"
-              className="lg:hidden p-2 border"
-              style={{ borderColor: theme.colors.border }}
+              aria-expanded={mobileMenuOpen}
+              className={`lg:hidden p-2 sm:p-2.5 border ${radiusClass}`}
+              style={{ borderColor: theme.colors.border, color: theme.colors.ink }}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Clean Mobile & Tablet Navigation Drawer */}
         {mobileMenuOpen ? (
           <div
-            className="lg:hidden border-t px-6 py-4 grid grid-cols-2 gap-2.5 text-sm"
+            className="lg:hidden border-t max-h-[calc(100dvh-4rem)] overflow-y-auto shadow-lg"
             style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
           >
-            {ALL_NAV_DIRECTORY.map((item) => (
-              <button
-                key={item.slug}
-                type="button"
-                onClick={() => navigate(item.slug)}
-                className="text-left py-1 text-xs"
-                style={{ color: activeSlug === item.slug ? theme.colors.primary : theme.colors.ink }}
+            {/* Mobile-only Location, Property Switcher, Language & AI Concierge */}
+            {!previewMode ? (
+              <div
+                className="md:hidden px-4 py-3.5 border-b space-y-3 text-xs"
+                style={{ borderColor: theme.colors.border, backgroundColor: theme.colors.background }}
               >
-                {item.label}
-              </button>
-            ))}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium truncate" style={{ color: theme.colors.muted }}>
+                    {data.hotel.city}, {data.hotel.state} · {data.hotel.category}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setAiDrawer({ open: true, tab: 'concierge' });
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 font-medium border shrink-0 ${radiusClass}`}
+                    style={{ borderColor: theme.colors.primary, color: theme.colors.primary }}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    AI Concierge
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {hotels.length > 1 ? (
+                    <label className="flex flex-col gap-1" style={{ color: theme.colors.muted }}>
+                      <span className="text-[10px] uppercase tracking-wider">Switch Property</span>
+                      <select
+                        value={data.hotel.id}
+                        onChange={(e) => {
+                          setMobileMenuOpen(false);
+                          onSwitchHotel(e.target.value);
+                        }}
+                        className={`w-full px-2.5 py-2 text-xs border bg-transparent font-medium ${radiusClass}`}
+                        style={{ borderColor: theme.colors.border, color: theme.colors.ink }}
+                      >
+                        {hotels.map((h) => (
+                          <option key={h.id} value={h.id}>
+                            {h.name} ({h.state})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+
+                  <label className="flex flex-col gap-1" style={{ color: theme.colors.muted }}>
+                    <span className="text-[10px] uppercase tracking-wider flex items-center gap-1">
+                      <Globe className="w-3 h-3" /> Language
+                    </span>
+                    <select
+                      aria-label="Language"
+                      value={language}
+                      onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                      className={`w-full px-2.5 py-2 text-xs border bg-transparent font-medium ${radiusClass}`}
+                      style={{ borderColor: theme.colors.border, color: theme.colors.ink }}
+                    >
+                      {SUPPORTED_LANGUAGES.map((l) => (
+                        <option key={l.code} value={l.code}>
+                          {l.nativeName}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Primary Links */}
+            <div className="px-4 sm:px-6 py-4 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm">
+                {ALL_NAV_DIRECTORY.map((item) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    onClick={() => navigate(item.slug)}
+                    className="text-left py-2 text-xs sm:text-sm truncate transition-opacity hover:opacity-75"
+                    style={{
+                      color: activeSlug === item.slug ? theme.colors.primary : theme.colors.ink,
+                      fontWeight: activeSlug === item.slug ? 600 : 400,
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                {customPages.map((cp) => (
+                  <button
+                    key={cp.slug}
+                    type="button"
+                    onClick={() => navigate(cp.slug)}
+                    className="text-left py-2 text-xs sm:text-sm truncate font-medium"
+                    style={{ color: theme.colors.primary }}
+                  >
+                    {cp.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         ) : null}
       </header>
@@ -1946,26 +2040,28 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
 
       {/* Editorial Footer */}
       <footer
-        className="border-t mt-12"
+        className="border-t mt-10 sm:mt-12"
         style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-10 pt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-6 sm:pt-8">
           <CulturalDivider
             motif={theme.motif}
             primaryColor={theme.colors.primary}
             accentColor={theme.colors.accent}
           />
         </div>
-        <div className="max-w-7xl mx-auto px-6 md:px-10 py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-4 space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10">
+          <div className="col-span-2 md:col-span-4 space-y-3">
             <div className="flex items-center gap-2.5">
-              <CulturalArchBadge
-                motif={theme.motif}
-                primaryColor={theme.colors.primary}
-                accentColor={theme.colors.accent}
-              />
+              <span className="shrink-0">
+                <CulturalArchBadge
+                  motif={theme.motif}
+                  primaryColor={theme.colors.primary}
+                  accentColor={theme.colors.accent}
+                />
+              </span>
               <span
-                className="text-2xl font-semibold"
+                className="text-xl sm:text-2xl font-semibold break-words"
                 style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
               >
                 {data.hotel.name}
@@ -1974,7 +2070,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             <p className="text-sm leading-relaxed" style={{ color: theme.colors.muted }}>
               {data.hotel.brand.tagline}
             </p>
-            <div className="text-xs space-y-1 pt-2" style={{ color: theme.colors.muted }}>
+            <div className="text-xs space-y-1 pt-2 break-words" style={{ color: theme.colors.muted }}>
               <div>{data.hotel.brand.address}</div>
               <div>
                 {data.hotel.brand.phone} · {data.hotel.brand.email}
@@ -1983,7 +2079,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5">
+          <div className="col-span-1 md:col-span-3 space-y-2.5">
             <div className="text-xs uppercase tracking-widest font-medium" style={{ color: theme.colors.accent }}>
               Stay & Experiences
             </div>
@@ -2004,7 +2100,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5">
+          <div className="col-span-1 md:col-span-3 space-y-2.5">
             <div className="text-xs uppercase tracking-widest font-medium" style={{ color: theme.colors.accent }}>
               Events & Information
             </div>
@@ -2025,7 +2121,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-2.5">
+          <div className="col-span-2 sm:col-span-1 md:col-span-2 space-y-2.5">
             <div className="text-xs uppercase tracking-widest font-medium" style={{ color: theme.colors.accent }}>
               Policies
             </div>

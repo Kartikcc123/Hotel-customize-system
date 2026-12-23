@@ -176,10 +176,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     <div className="space-y-8">
       {/* Search & Filter Strip */}
       <div
-        className={`p-5 md:p-6 border ${radiusClass}`}
+        className={`p-4 sm:p-5 md:p-6 border ${radiusClass}`}
         style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4 items-end">
           <div>
             <label className="block text-xs uppercase tracking-wider mb-1.5" style={{ color: theme.colors.muted }}>
               Check-In
@@ -322,10 +322,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                       src={room.images[0]}
                       alt={room.name}
                       referrerPolicy="no-referrer"
-                      className={`w-full sm:w-32 h-24 object-cover shrink-0 ${radiusClass}`}
+                      className={`w-full sm:w-32 h-40 sm:h-24 object-cover shrink-0 ${radiusClass}`}
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-2">
                         <div>
                           <div className="text-xs uppercase tracking-wider" style={{ color: theme.colors.accent }}>
                             {room.category} · {room.sizeSqFt} sq.ft · {room.viewType}

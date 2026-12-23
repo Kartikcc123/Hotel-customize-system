@@ -217,11 +217,11 @@ export const HotelMapSection: React.FC<HotelMapSectionProps> = ({
       {/* Left: Interactive Google Map with Advanced Markers & Places API (New) */}
       <div className="lg:col-span-7 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm text-stone-600">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-600 min-w-0">
             <MapPin className="w-4 h-4 shrink-0" style={{ color: primaryColor }} />
             <span className="truncate">{address}</span>
           </div>
-          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg overflow-x-auto max-w-full">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -239,7 +239,7 @@ export const HotelMapSection: React.FC<HotelMapSectionProps> = ({
           </div>
         </div>
 
-        <div className="w-full h-[420px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+        <div className="w-full h-[300px] sm:h-[380px] md:h-[420px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
           {apiKey ? (
             <APIProvider apiKey={apiKey} language="en" region="IN">
               <GoogleMap
@@ -304,7 +304,7 @@ export const HotelMapSection: React.FC<HotelMapSectionProps> = ({
       </div>
 
       {/* Right: AI Destination Guide powered by Gemini Maps Grounding */}
-      <div className="lg:col-span-5 rounded-xl border border-stone-200 bg-white p-6 flex flex-col justify-between">
+      <div className="lg:col-span-5 rounded-xl border border-stone-200 bg-white p-4 sm:p-6 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
             <Compass className="w-4 h-4" style={{ color: accentColor }} />

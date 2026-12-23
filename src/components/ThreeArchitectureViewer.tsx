@@ -497,7 +497,9 @@ export const ThreeArchitectureViewer: React.FC<ThreeArchitectureViewerProps> = (
   const [lighting, setLighting] = useState<LightingPreset>('golden');
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('overview');
   const [cutaway, setCutaway] = useState<number>(0);
-  const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
+  const [dockCollapsed, setDockCollapsed] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [webglError, setWebglError] = useState<boolean>(false);
 
   // Sync external theme archetype changes smoothly
@@ -857,15 +859,15 @@ export const ThreeArchitectureViewer: React.FC<ThreeArchitectureViewerProps> = (
       )}
 
       {/* Minimal Top-Left Context Label (zero side panels) */}
-      <div className="pointer-events-none absolute top-4 left-4 z-10 rounded-lg bg-stone-950/85 px-3.5 py-2 text-white border border-white/10">
-        <p className="text-xs text-stone-300">
+      <div className="pointer-events-none absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-10 max-w-[calc(100%-1.25rem)] rounded-lg bg-stone-950/85 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-white border border-white/10">
+        <p className="text-[11px] sm:text-xs text-stone-300 truncate">
           {stateName} · Interactive 3D Architectural Study
         </p>
-        <p className="text-sm font-medium">{ARCHETYPE_LABELS[activeArchetype]}</p>
+        <p className="text-xs sm:text-sm font-medium truncate">{ARCHETYPE_LABELS[activeArchetype]}</p>
       </div>
 
       {/* Unified Collapsible Bottom Control Dock (solid rgba, no backdrop-filter over WebGL) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-[min(920px,94%)] flex flex-col items-center">
+      <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-10 w-[min(920px,95%)] flex flex-col items-center">
         <button
           type="button"
           onClick={() => setDockCollapsed((c) => !c)}
@@ -876,7 +878,7 @@ export const ThreeArchitectureViewer: React.FC<ThreeArchitectureViewerProps> = (
         </button>
 
         {!dockCollapsed && (
-          <div className="w-full rounded-xl bg-stone-950/92 text-stone-100 border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="w-full max-h-[46vh] overflow-y-auto rounded-xl bg-stone-950/92 text-stone-100 border border-white/15 px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
             {/* Architecture Archetype Selector */}
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-amber-300 shrink-0" />
