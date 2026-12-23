@@ -1,0 +1,6 @@
+{
+  "name": "AtithiOS — Dynamic Hotel Website Builder & Hospitality CRM",
+  "description": "AI-powered dynamic hotel website builder, 36-state Indian cultural theme engine, visual page studio, atomic booking engine, guest CRM, hotel operations suite, and interactive 3D architectural viewer powered by MongoDB and Auth.js.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
