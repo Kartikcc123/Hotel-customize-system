@@ -68,7 +68,7 @@ The Admin Studio is not linked from the public navigation. Open `/admin` directl
 
 ## Prerequisites
 
-- Node.js 22 or newer
+- Node.js `>= 22.14`
 - npm
 - MongoDB is optional; the application includes a persistent local document-store fallback
 - Google and Gemini credentials are optional unless you enable their integrations
