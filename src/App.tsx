@@ -154,7 +154,6 @@ export default function App() {
           data={publicData}
           hotels={hotels}
           onSwitchHotel={handleSwitchHotel}
-          onOpenAdmin={() => navigateMode('admin')}
         />
       )}
     </div>

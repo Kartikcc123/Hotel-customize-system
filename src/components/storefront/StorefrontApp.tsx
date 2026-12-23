@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -10,7 +10,6 @@ import {
   ChevronRight,
   Clock,
   Globe,
-  LayoutDashboard,
   Mail,
   MapPin,
   Maximize2,
@@ -22,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { api, type HotelSummary, type PublicHotelData } from '../../lib/api';
+import { resolveHotelTokens } from '../../lib/hotelNameSync';
 import { SUPPORTED_LANGUAGES, translateKey } from '../../data/i18n';
 import { GENERATED_ASSETS } from '../../data/regionalThemes';
 import type {
@@ -43,7 +43,6 @@ interface StorefrontAppProps {
   data: PublicHotelData;
   hotels: HotelSummary[];
   onSwitchHotel: (hotelId: string) => void;
-  onOpenAdmin: () => void;
   overrideTheme?: CustomThemeConfig;
   overridePages?: SitePage[];
   previewMode?: boolean;
@@ -77,7 +76,6 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
   data,
   hotels,
   onSwitchHotel,
-  onOpenAdmin,
   overrideTheme,
   overridePages,
   previewMode = false,
@@ -148,6 +146,38 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
   }, [pages, activeSlug]);
 
   const customPages = useMemo(() => pages.filter((p) => p.isCustom), [pages]);
+
+  const brandText = (value?: string) =>
+    resolveHotelTokens(value, {
+      hotelName: data.hotel.name,
+      city: data.hotel.city,
+      state: data.hotel.state,
+    });
+
+  // Sync browser tab title & meta description with active hotel name, city, and page
+  useEffect(() => {
+    if (previewMode) return;
+    const tokens = {
+      hotelName: data.hotel.name,
+      city: data.hotel.city,
+      state: data.hotel.state,
+    };
+    const pageTitle = currentPage?.seoTitle
+      ? resolveHotelTokens(currentPage.seoTitle, tokens)
+      : `${data.hotel.name} | ${data.hotel.city}, ${data.hotel.state}`;
+    document.title = activeSlug === 'home'
+      ? resolveHotelTokens(data.hotel.seo?.metaTitle || pageTitle, tokens)
+      : pageTitle;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      const desc = resolveHotelTokens(
+        currentPage?.seoDescription || data.hotel.seo?.metaDescription || '',
+        tokens
+      );
+      if (desc) metaDesc.setAttribute('content', desc);
+    }
+  }, [previewMode, activeSlug, currentPage, data.hotel.name, data.hotel.city, data.hotel.state, data.hotel.seo]);
 
   const t = (key: string) => translateKey(language, key, data.hotel.customTranslations);
 
@@ -305,7 +335,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             className="px-4 py-2 text-center text-xs tracking-wide text-white"
             style={{ backgroundColor: theme.colors.primary }}
           >
-            {section.title}
+            {brandText(section.title)}
           </div>
         );
 
@@ -334,17 +364,17 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-14 md:pb-20 pt-32 text-white">
               <div className="max-w-3xl space-y-4">
                 <div className="text-xs uppercase tracking-[0.22em] text-amber-200/95">
-                  {section.subtitle || `${data.hotel.city}, ${data.hotel.state} · ${t('welcome_badge')}`}
+                  {brandText(section.subtitle) || `${data.hotel.city}, ${data.hotel.state} · ${t('welcome_badge')}`}
                 </div>
                 <h1
                   className="text-5xl md:text-7xl font-medium leading-[1.03] tracking-tight"
                   style={{ fontFamily: theme.typography.displayFont }}
                 >
-                  {section.title}
+                  {brandText(section.title) || data.hotel.name}
                 </h1>
                 {section.body ? (
                   <p className="text-base md:text-lg text-stone-100/90 max-w-2xl leading-relaxed">
-                    {section.body}
+                    {brandText(section.body)}
                   </p>
                 ) : null}
                 <div className="pt-3 flex flex-wrap items-center gap-4">
@@ -537,16 +567,16 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div className={`lg:col-span-6 space-y-4 ${imgRight ? '' : 'lg:order-2'}`}>
                   <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
-                    {section.subtitle || data.hotel.region}
+                    {brandText(section.subtitle) || data.hotel.region}
                   </div>
                   <h2
                     className="text-3xl md:text-5xl font-medium leading-tight"
                     style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
                   >
-                    {section.title}
+                    {brandText(section.title)}
                   </h2>
                   <p className="text-base leading-relaxed" style={{ color: theme.colors.muted }}>
-                    {section.body}
+                    {brandText(section.body)}
                   </p>
                   {section.items && section.items.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -677,17 +707,17 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
               <div className="max-w-2xl">
                 <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
-                  {section.subtitle || data.hotel.state}
+                  {brandText(section.subtitle) || data.hotel.state}
                 </div>
                 <h2
                   className="text-3xl md:text-4xl font-medium mt-1"
                   style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
                 >
-                  {section.title}
+                  {brandText(section.title)}
                 </h2>
                 {section.body ? (
                   <p className="text-sm mt-2 leading-relaxed" style={{ color: theme.colors.muted }}>
-                    {section.body}
+                    {brandText(section.body)}
                   </p>
                 ) : null}
               </div>
@@ -708,19 +738,19 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                     ) : null}
                     <div className="p-6 space-y-2 flex-1">
                       <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-wider" style={{ color: theme.colors.accent }}>
-                        <span>{item.subtitle || (section.type === 'awards' ? 'Honour' : 'Signature')}</span>
-                        {item.meta ? <span>{item.meta}</span> : null}
+                        <span>{brandText(item.subtitle) || (section.type === 'awards' ? 'Honour' : 'Signature')}</span>
+                        {item.meta ? <span>{brandText(item.meta)}</span> : null}
                       </div>
                       <h3
                         className="text-xl font-medium flex items-center gap-2"
                         style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
                       >
                         {section.type === 'awards' ? <Award className="w-4 h-4 shrink-0" /> : null}
-                        {item.title}
+                        {brandText(item.title)}
                       </h3>
                       {item.description ? (
                         <p className="text-sm leading-relaxed" style={{ color: theme.colors.muted }}>
-                          {item.description}
+                          {brandText(item.description)}
                         </p>
                       ) : null}
                     </div>
@@ -925,13 +955,13 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
             <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
               <div>
                 <div className="text-xs uppercase tracking-[0.2em]" style={{ color: theme.colors.accent }}>
-                  {section.subtitle || `${data.hotel.city}, ${data.hotel.state}`}
+                  {brandText(section.subtitle) || `${data.hotel.city}, ${data.hotel.state}`}
                 </div>
                 <h2
                   className="text-3xl md:text-4xl font-medium mt-1"
                   style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
                 >
-                  {section.title || t('section_map')}
+                  {brandText(section.title) || t('section_map')}
                 </h2>
               </div>
               <HotelMapSection
@@ -1023,9 +1053,9 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
           {data.hotel.name} · {data.hotel.city}, {data.hotel.state}
         </div>
         <h1 className="text-4xl md:text-6xl font-medium" style={{ fontFamily: theme.typography.displayFont }}>
-          {page.heroTitle}
+          {brandText(page.heroTitle)}
         </h1>
-        <p className="text-base text-stone-200 max-w-2xl">{page.heroSubtitle}</p>
+        <p className="text-base text-stone-200 max-w-2xl">{brandText(page.heroSubtitle)}</p>
       </div>
     </section>
   );
@@ -1711,7 +1741,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
         fontFamily: theme.typography.bodyFont,
       }}
     >
-      {/* Slim Utility Bar: Multi-Property Switcher, 9-Language Selector, Concierge, & Super Admin Studio Switch */}
+      {/* Slim Utility Bar: Multi-Property Switcher, 9-Language Selector & AI Concierge */}
       {!previewMode ? (
         <div
           className="border-b text-xs"
@@ -1767,19 +1797,6 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 AI Concierge
               </button>
-
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 font-medium border hover:opacity-85 ${radiusClass}`}
-                style={{
-                  borderColor: theme.colors.primary,
-                  color: theme.colors.primary,
-                }}
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                Open Admin Studio
-              </button>
             </div>
           </div>
         </div>
@@ -1810,7 +1827,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
               className="text-xl md:text-2xl font-semibold tracking-tight whitespace-nowrap"
               style={{ fontFamily: theme.typography.displayFont, color: theme.colors.ink }}
             >
-              {data.hotel.brand.logoText}
+              {data.hotel.brand.logoText || data.hotel.name}
             </span>
           </button>
 
@@ -2024,16 +2041,6 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({
                   {ALL_NAV_DIRECTORY.find((d) => d.slug === slug)?.label || slug}
                 </button>
               ))}
-              {!previewMode ? (
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="text-left pt-2 font-medium underline"
-                  style={{ color: theme.colors.primary }}
-                >
-                  Hotel Admin Studio
-                </button>
-              ) : null}
             </div>
           </div>
         </div>

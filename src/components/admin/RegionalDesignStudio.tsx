@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { REGIONAL_THEMES, getRegionalThemeByState } from '../../data/regionalThemes';
 import { buildThemeFromState } from '../../data/seedData';
+import { propagateHotelIdentitySync } from '../../lib/hotelNameSync';
 import type { PublicHotelData } from '../../lib/api';
 import type {
   ArchitectureArchetype,
@@ -103,6 +104,7 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const [locationMeta, setLocationMeta] = useState({
+    name: hotel.name,
     country: hotel.country,
     state: hotel.state,
     city: hotel.city,
@@ -129,9 +131,30 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
     [draftTheme.regionalPresetId, locationMeta.state]
   );
 
-  const previewPublicData: PublicHotelData = useMemo(
-    () => ({
-      hotel: { ...hotel, ...locationMeta, publishedTheme: draftTheme, publishedPages: hotel.draftPages },
+  const previewPublicData: PublicHotelData = useMemo(() => {
+    const syncPreview = propagateHotelIdentitySync(hotel, {
+      name: locationMeta.name,
+      city: locationMeta.city,
+      draftPages: hotel.draftPages,
+      publishedPages: hotel.draftPages,
+    });
+    const previewHotel = {
+      ...hotel,
+      ...locationMeta,
+      ...(syncPreview.renamed || syncPreview.cityChanged
+        ? {
+            name: syncPreview.newName,
+            city: syncPreview.newCity,
+            brand: syncPreview.patch.brand || hotel.brand,
+            seo: syncPreview.patch.seo || hotel.seo,
+          }
+        : {}),
+      publishedTheme: draftTheme,
+      publishedPages: syncPreview.patch.draftPages || hotel.draftPages,
+    };
+
+    return {
+      hotel: previewHotel,
       rooms: bundle.rooms,
       restaurants: bundle.restaurants,
       offers: bundle.offers,
@@ -143,9 +166,8 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
       })),
       media: bundle.media,
       reviews: bundle.reviews.filter((r) => r.published),
-    }),
-    [bundle, hotel, locationMeta, draftTheme]
-  );
+    };
+  }, [bundle, hotel, locationMeta, draftTheme]);
 
   const applyPendingPreset = (preserveCustomBrandColors: boolean) => {
     if (!pendingStatePreset) return;
@@ -325,6 +347,18 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
               1. Property Profile & Destination
             </h3>
             <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="col-span-2">
+                <label className="block text-stone-700 font-medium mb-1">
+                  Hotel Name (Updates Header, Footer, Hero & All Pages Live)
+                </label>
+                <input
+                  type="text"
+                  value={locationMeta.name}
+                  onChange={(e) => setLocationMeta((p) => ({ ...p, name: e.target.value }))}
+                  placeholder="Enter hotel name..."
+                  className="w-full px-3 py-2 border border-stone-300 rounded-md font-medium text-stone-900"
+                />
+              </div>
               <div>
                 <label className="block text-stone-500 mb-1">Country</label>
                 <input
@@ -335,12 +369,13 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-stone-500 mb-1">City</label>
+                <label className="block text-stone-700 font-medium mb-1">City (Updates Entire Website Live)</label>
                 <input
                   type="text"
                   value={locationMeta.city}
                   onChange={(e) => setLocationMeta((p) => ({ ...p, city: e.target.value }))}
-                  className="w-full px-3 py-2 border border-stone-300 rounded-md"
+                  placeholder="Enter city name..."
+                  className="w-full px-3 py-2 border border-stone-300 rounded-md font-medium text-stone-900"
                 />
               </div>
               <div className="col-span-2">
@@ -727,7 +762,7 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
               archetype={draftTheme.architecture3D}
               primaryColor={draftTheme.colors.primary}
               accentColor={draftTheme.colors.accent}
-              propertyName={hotel.name}
+              propertyName={previewPublicData.hotel.name}
               stateName={locationMeta.state}
               heightClass="h-[620px]"
             />
@@ -750,9 +785,8 @@ export const RegionalDesignStudio: React.FC<RegionalDesignStudioProps> = ({
                   data={previewPublicData}
                   hotels={[]}
                   onSwitchHotel={() => {}}
-                  onOpenAdmin={() => {}}
                   overrideTheme={draftTheme}
-                  overridePages={hotel.draftPages}
+                  overridePages={previewPublicData.hotel.publishedPages}
                   previewMode
                   initialSlug={previewPageSlug}
                 />

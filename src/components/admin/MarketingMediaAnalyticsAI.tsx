@@ -1277,15 +1277,65 @@ export const IntegrationsAndSettingsView: React.FC<
   ModuleProps & { mode: 'integrations' | 'settings' }
 > = ({ bundle, onSaveHotel, mode }) => {
   const [integrations, setIntegrations] = useState(bundle.hotel.integrations);
+  const [hotelName, setHotelName] = useState(bundle.hotel.name);
+  const [hotelCity, setHotelCity] = useState(bundle.hotel.city);
+  const [syncLogoWithName, setSyncLogoWithName] = useState(
+    bundle.hotel.brand.logoText.trim().toLowerCase() === bundle.hotel.name.trim().toLowerCase()
+  );
   const [brand, setBrand] = useState(bundle.hotel.brand);
   const [domain, setDomain] = useState(bundle.hotel.domain);
-  const [saved, setSaved] = useState(false);
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIntegrations(bundle.hotel.integrations);
+    setHotelName(bundle.hotel.name);
+    setHotelCity(bundle.hotel.city);
+    setBrand(bundle.hotel.brand);
+    setDomain(bundle.hotel.domain);
+    setSyncLogoWithName(
+      bundle.hotel.brand.logoText.trim().toLowerCase() === bundle.hotel.name.trim().toLowerCase()
+    );
+  }, [bundle.hotel]);
+
+  const handleHotelNameChange = (nextName: string) => {
+    setHotelName(nextName);
+    if (syncLogoWithName) {
+      setBrand((prev) => ({ ...prev, logoText: nextName }));
+    }
+  };
 
   const handleSave = async () => {
     if (!onSaveHotel) return;
-    await onSaveHotel(mode === 'integrations' ? { integrations } : { brand, domain });
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    if (mode === 'integrations') {
+      await onSaveHotel({ integrations });
+      setSavedMsg('Saved integration settings.');
+    } else {
+      const trimmedName = hotelName.trim() || bundle.hotel.name;
+      const trimmedCity = hotelCity.trim() || bundle.hotel.city;
+      const renamed = trimmedName !== bundle.hotel.name;
+      const cityChanged = trimmedCity !== bundle.hotel.city;
+      const nextBrand = {
+        ...brand,
+        logoText: syncLogoWithName ? trimmedName : brand.logoText.trim() || trimmedName,
+      };
+      await onSaveHotel({ name: trimmedName, city: trimmedCity, brand: nextBrand, domain });
+      if (renamed && cityChanged) {
+        setSavedMsg(
+          `Updated hotel name to "${trimmedName}" and city to "${trimmedCity}" across header, footer, hero, address, all ${bundle.hotel.publishedPages.length} pages, and SEO.`
+        );
+      } else if (renamed) {
+        setSavedMsg(
+          `Hotel renamed to "${trimmedName}" — automatically updated across header, footer, hero, all ${bundle.hotel.publishedPages.length} pages, and SEO.`
+        );
+      } else if (cityChanged) {
+        setSavedMsg(
+          `City changed to "${trimmedCity}" — automatically updated across header, footer, tagline, address, maps, all ${bundle.hotel.publishedPages.length} pages, and SEO.`
+        );
+      } else {
+        setSavedMsg('Saved hotel brand, domain, and GST settings.');
+      }
+    }
+    setTimeout(() => setSavedMsg(null), 5000);
   };
 
   if (mode === 'integrations') {
@@ -1304,7 +1354,7 @@ export const IntegrationsAndSettingsView: React.FC<
             <p className="text-xs text-stone-500 mt-0.5">Connect payments, messaging, Google Maps, and analytics</p>
           </div>
           <button onClick={handleSave} className="px-4 py-2 bg-stone-900 text-white text-xs rounded-md font-medium">
-            {saved ? 'Saved ✓' : 'Save Integrations'}
+            {savedMsg ? 'Saved ✓' : 'Save Integrations'}
           </button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -1337,15 +1387,67 @@ export const IntegrationsAndSettingsView: React.FC<
           </p>
         </div>
         <button onClick={handleSave} className="px-4 py-2 bg-stone-900 text-white text-xs rounded-md font-medium">
-          {saved ? 'Saved ✓' : 'Save Settings'}
+          {savedMsg ? 'Saved ✓' : 'Save Settings'}
         </button>
       </div>
+      {savedMsg ? (
+        <div className="px-4 py-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md">
+          {savedMsg}
+        </div>
+      ) : null}
       <div className="bg-white border border-stone-200 rounded-lg p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div className="md:col-span-2 p-4 rounded-md bg-amber-50/70 border border-amber-200 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-stone-900">
+              Global Hotel Name & City (Automatically Updates Entire Website)
+            </span>
+            <label className="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={syncLogoWithName}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setSyncLogoWithName(checked);
+                  if (checked) setBrand((p) => ({ ...p, logoText: hotelName }));
+                }}
+              />
+              Sync Header Logo Wordmark with Hotel Name
+            </label>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[11px] font-medium text-stone-700 mb-1">Hotel Name</label>
+              <input
+                value={hotelName}
+                onChange={(e) => handleHotelNameChange(e.target.value)}
+                placeholder="Enter hotel name..."
+                className="w-full px-3 py-2.5 border border-stone-300 rounded-md bg-white text-sm font-medium text-stone-900"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-medium text-stone-700 mb-1">City</label>
+              <input
+                value={hotelCity}
+                onChange={(e) => setHotelCity(e.target.value)}
+                placeholder="Enter city name..."
+                className="w-full px-3 py-2.5 border border-stone-300 rounded-md bg-white text-sm font-medium text-stone-900"
+              />
+            </div>
+          </div>
+          <p className="text-[11px] text-stone-600">
+            Changing the hotel name or city automatically replaces the old value everywhere: top header, footer &
+            copyright, homepage hero, tagline & address, main content sections, maps, all{' '}
+            {bundle.hotel.publishedPages.length} pages, invoices, and SEO metadata.
+          </p>
+        </div>
         <div>
-          <label className="block text-stone-500 mb-1">Logo Wordmark Text</label>
+          <label className="block text-stone-500 mb-1">Logo Wordmark Text (Header)</label>
           <input
             value={brand.logoText}
-            onChange={(e) => setBrand((p) => ({ ...p, logoText: e.target.value }))}
+            onChange={(e) => {
+              setSyncLogoWithName(false);
+              setBrand((p) => ({ ...p, logoText: e.target.value }));
+            }}
             className="w-full px-3 py-2 border border-stone-300 rounded-md"
           />
         </div>

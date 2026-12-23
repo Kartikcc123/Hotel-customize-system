@@ -157,6 +157,10 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [quickRenameOpen, setQuickRenameOpen] = useState(false);
+  const [quickRenameValue, setQuickRenameValue] = useState('');
+  const [quickCityValue, setQuickCityValue] = useState('');
+  const [quickRenameNotice, setQuickRenameNotice] = useState<string | null>(null);
 
   const loadSession = async () => {
     setLoading(true);
@@ -194,13 +198,28 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
     }
   }, [user, activeHotelId]);
 
+  useEffect(() => {
+    if (bundle?.hotel?.name) {
+      document.title = `${bundle.hotel.name} — Admin Studio`;
+    }
+  }, [bundle?.hotel?.name]);
+
   const handleSaveHotel = async (patch: Partial<Hotel>) => {
     if (!bundle) return;
     setSaving(true);
     try {
-      await api.updateHotel(bundle.hotel.id, patch as Record<string, unknown>);
+      const res = await api.updateHotel(bundle.hotel.id, patch as Record<string, unknown>);
       await loadBundle(bundle.hotel.id);
       await onHotelsChanged();
+      await onPublishedLive();
+      if (res.renamed || res.cityChanged) {
+        const parts: string[] = [];
+        if (res.renamed) parts.push(`hotel name to "${res.hotel.name}"`);
+        if (res.cityChanged) parts.push(`city to "${res.hotel.city}"`);
+        setQuickRenameNotice(
+          `Updated ${parts.join(' and ')} across header, footer, main sections, address, SEO, and all ${res.hotel.publishedPages.length} pages (${res.replacedCount ?? 0} updates).`
+        );
+      }
     } finally {
       setSaving(false);
     }
@@ -269,35 +288,122 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
 
     return (
       <div className="space-y-6">
-        <div className="bg-white border border-stone-200 rounded-lg p-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-amber-800 font-medium">
-              {b.hotel.state} Cultural Theme Active · {b.hotel.category}
+        <div className="bg-white border border-stone-200 rounded-lg p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="text-xs uppercase tracking-widest text-amber-800 font-medium">
+                {b.hotel.state} Cultural Theme Active · {b.hotel.category}
+              </div>
+              <h1 className="text-2xl font-semibold text-stone-900 mt-0.5">{b.hotel.name} Command Center</h1>
+              <p className="text-xs text-stone-500 mt-1">
+                {b.hotel.city}, {b.hotel.state} · Domain: <span className="font-mono">{b.hotel.domain}</span> ·{' '}
+                {b.hotel.publishedPages.length} live pages
+              </p>
             </div>
-            <h1 className="text-2xl font-semibold text-stone-900 mt-0.5">{b.hotel.name} Command Center</h1>
-            <p className="text-xs text-stone-500 mt-1">
-              {b.hotel.city}, {b.hotel.state} · Domain: <span className="font-mono">{b.hotel.domain}</span> ·{' '}
-              {b.hotel.publishedPages.length} live pages
-            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickRenameValue(b.hotel.name);
+                  setQuickCityValue(b.hotel.city);
+                  setQuickRenameNotice(null);
+                  setQuickRenameOpen((v) => !v);
+                }}
+                className="px-4 py-2 text-xs font-medium border border-amber-300 bg-amber-50 text-amber-950 rounded-md inline-flex items-center gap-1.5 hover:bg-amber-100"
+              >
+                <Settings className="w-3.5 h-3.5" />
+                Change Hotel Name / City
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModule('regional_design')}
+                className="px-4 py-2 text-xs font-medium bg-stone-900 text-white rounded-md inline-flex items-center gap-1.5"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                Open Regional Design Studio
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModule('website_studio')}
+                className="px-4 py-2 text-xs font-medium border border-stone-300 text-stone-800 rounded-md inline-flex items-center gap-1.5"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                Edit Website Sections
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveModule('regional_design')}
-              className="px-4 py-2 text-xs font-medium bg-stone-900 text-white rounded-md inline-flex items-center gap-1.5"
+
+          {quickRenameOpen ? (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const trimmedName = quickRenameValue.trim();
+                const trimmedCity = quickCityValue.trim();
+                const nameChanged = Boolean(trimmedName && trimmedName !== b.hotel.name);
+                const cityChanged = Boolean(trimmedCity && trimmedCity !== b.hotel.city);
+                if (!nameChanged && !cityChanged) return;
+                await handleSaveHotel({
+                  ...(nameChanged ? { name: trimmedName } : {}),
+                  ...(cityChanged ? { city: trimmedCity } : {}),
+                });
+                setQuickRenameOpen(false);
+              }}
+              className="p-4 bg-stone-50 border border-stone-200 rounded-md grid grid-cols-1 md:grid-cols-12 items-end gap-3 text-xs"
             >
-              <Compass className="w-3.5 h-3.5" />
-              Open Regional Design Studio
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModule('website_studio')}
-              className="px-4 py-2 text-xs font-medium border border-stone-300 text-stone-800 rounded-md inline-flex items-center gap-1.5"
-            >
-              <Layers className="w-3.5 h-3.5" />
-              Edit Website Sections
-            </button>
-          </div>
+              <div className="md:col-span-5">
+                <label className="block font-medium text-stone-700 mb-1">
+                  Hotel Name (Syncs Header, Footer, Hero & All Pages)
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={quickRenameValue}
+                  onChange={(e) => setQuickRenameValue(e.target.value)}
+                  placeholder="Enter hotel name..."
+                  className="w-full px-3 py-2 border border-stone-300 rounded-md bg-white text-stone-900"
+                />
+              </div>
+              <div className="md:col-span-4">
+                <label className="block font-medium text-stone-700 mb-1">
+                  City (Replaces Old City Across Whole Website)
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={quickCityValue}
+                  onChange={(e) => setQuickCityValue(e.target.value)}
+                  placeholder="Enter city name..."
+                  className="w-full px-3 py-2 border border-stone-300 rounded-md bg-white text-stone-900"
+                />
+              </div>
+              <div className="md:col-span-3 flex items-center gap-2">
+                <button
+                  type="submit"
+                  disabled={
+                    saving ||
+                    ((!quickRenameValue.trim() || quickRenameValue.trim() === b.hotel.name) &&
+                      (!quickCityValue.trim() || quickCityValue.trim() === b.hotel.city))
+                  }
+                  className="flex-1 px-4 py-2 bg-stone-900 text-white rounded-md font-medium disabled:opacity-50"
+                >
+                  {saving ? 'Updating...' : 'Update Everywhere'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuickRenameOpen(false)}
+                  className="px-3 py-2 border border-stone-300 rounded-md text-stone-700"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : null}
+
+          {quickRenameNotice ? (
+            <div className="px-4 py-2.5 text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md">
+              {quickRenameNotice}
+            </div>
+          ) : null}
         </div>
 
         {/* 4 Core KPIs */}
@@ -441,10 +547,18 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
       case 'staff':
         return <StaffManagementView bundle={bundle} onRefresh={refresh} />;
       case 'seo':
-        return <SeoAndLanguagesView bundle={bundle} onRefresh={refresh} onSaveHotel={handleSaveHotel} />;
+        return (
+          <SeoAndLanguagesView
+            key={bundle.hotel.id + bundle.hotel.updatedAt}
+            bundle={bundle}
+            onRefresh={refresh}
+            onSaveHotel={handleSaveHotel}
+          />
+        );
       case 'integrations':
         return (
           <IntegrationsAndSettingsView
+            key={bundle.hotel.id + bundle.hotel.updatedAt + 'integrations'}
             bundle={bundle}
             onRefresh={refresh}
             onSaveHotel={handleSaveHotel}
@@ -454,6 +568,7 @@ export const AdminStudioApp: React.FC<AdminStudioAppProps> = ({
       case 'settings':
         return (
           <IntegrationsAndSettingsView
+            key={bundle.hotel.id + bundle.hotel.updatedAt + 'settings'}
             bundle={bundle}
             onRefresh={refresh}
             onSaveHotel={handleSaveHotel}

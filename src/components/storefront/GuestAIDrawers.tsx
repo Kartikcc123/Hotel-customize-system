@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Compass,
   ExternalLink,
@@ -68,6 +68,20 @@ export const GuestAIDrawers: React.FC<GuestAIDrawersProps> = ({
       text: `Namaste! Welcome to ${data.hotel.name} in ${data.hotel.city}. Ask me about our suites, royal dining, check-in timings, or enable Live Local Search to discover upcoming festivals and events in ${data.hotel.state}.`,
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === 'assistant') {
+        return [
+          {
+            role: 'assistant',
+            text: `Namaste! Welcome to ${data.hotel.name} in ${data.hotel.city}. Ask me about our suites, royal dining, check-in timings, or enable Live Local Search to discover upcoming festivals and events in ${data.hotel.state}.`,
+          },
+        ];
+      }
+      return prev;
+    });
+  }, [data.hotel.name, data.hotel.city, data.hotel.state]);
 
   if (!open) return null;
 

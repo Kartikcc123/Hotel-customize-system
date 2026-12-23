@@ -34,7 +34,8 @@ import {
   startDeepResearch,
 } from './server/ai';
 import { createSeedHotelBundle } from './src/data/seedData';
-import type { GuestSegment, HotelCategory, Reservation } from './src/types/platform';
+import { propagateHotelIdentitySync, replaceTermInText } from './src/lib/hotelNameSync';
+import type { GuestSegment, Hotel, HotelCategory, Reservation } from './src/types/platform';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -656,16 +657,146 @@ app.post('/api/admin/hotels', requireAuth, async (req: AuthenticatedRequest, res
 app.patch('/api/admin/hotels/:hotelId', requireAuth, requireTenantAccess, async (req: AuthenticatedRequest, res) => {
   await db.init();
   const hotelId = String(req.params.hotelId);
+  const existing = await db.findOne('hotels', { id: hotelId });
+  if (!existing) {
+    res.status(404).json({ error: 'Hotel not found.' });
+    return;
+  }
+
   const patch = stripMongoOperators(req.body as Record<string, unknown>);
   delete patch.id;
-  patch.updatedAt = new Date().toISOString();
 
-  const updated = await db.updateOne('hotels', { id: hotelId }, patch);
+  const syncResult = propagateHotelIdentitySync(existing, patch as Partial<Hotel>);
+  const now = new Date().toISOString();
+  const finalPatch: Record<string, unknown> = {
+    ...syncResult.patch,
+    updatedAt: now,
+  };
+
+  const updated = await db.updateOne('hotels', { id: hotelId }, finalPatch as Partial<Hotel>);
   if (!updated) {
     res.status(404).json({ error: 'Hotel not found.' });
     return;
   }
-  res.json({ hotel: updated });
+
+  let totalReplaced = syncResult.replacedCount;
+
+  if (syncResult.renamed || syncResult.cityChanged) {
+    const oldNames = [syncResult.oldName, existing.brand?.logoText];
+    const protectCitySubstrings = [syncResult.newName, updated.brand?.logoText].filter(
+      (s) => Boolean(s) && s.trim().toLowerCase() !== syncResult.oldCity.toLowerCase()
+    );
+
+    const replaceAllTerms = (value: string | undefined): { value: string | undefined; changed: boolean } => {
+      let current = value;
+      let changed = false;
+      if (syncResult.renamed) {
+        const r = replaceTermInText(current, oldNames, syncResult.newName);
+        if (r.changed) {
+          current = r.value;
+          changed = true;
+        }
+      }
+      if (syncResult.cityChanged) {
+        const r = replaceTermInText(current, [syncResult.oldCity], syncResult.newCity, {
+          wholeWord: true,
+          protectSubstrings: protectCitySubstrings,
+        });
+        if (r.changed) {
+          current = r.value;
+          changed = true;
+        }
+      }
+      return { value: current, changed };
+    };
+
+    // Also propagate any mentions of the old hotel name or city in tenant content collections
+    const [offers, restaurants, media, reviews, automations] = await Promise.all([
+      db.findAll('offers', { hotelId }),
+      db.findAll('restaurants', { hotelId }),
+      db.findAll('media', { hotelId }),
+      db.findAll('reviews', { hotelId }),
+      db.findAll('automations', { hotelId }),
+    ]);
+
+    for (const offer of offers) {
+      const t = replaceAllTerms(offer.title);
+      const s = replaceAllTerms(offer.subtitle);
+      const d = replaceAllTerms(offer.description);
+      if (t.changed || s.changed || d.changed) {
+        totalReplaced += Number(t.changed) + Number(s.changed) + Number(d.changed);
+        await db.updateOne('offers', { id: offer.id, hotelId }, {
+          title: t.value ?? offer.title,
+          subtitle: s.value ?? offer.subtitle,
+          description: d.value ?? offer.description,
+        });
+      }
+    }
+
+    for (const rest of restaurants) {
+      const n = replaceAllTerms(rest.name);
+      const d = replaceAllTerms(rest.description);
+      if (n.changed || d.changed) {
+        totalReplaced += Number(n.changed) + Number(d.changed);
+        await db.updateOne('restaurants', { id: rest.id, hotelId }, {
+          name: n.value ?? rest.name,
+          description: d.value ?? rest.description,
+        });
+      }
+    }
+
+    for (const item of media) {
+      const t = replaceAllTerms(item.title);
+      const a = replaceAllTerms(item.altText);
+      if (t.changed || a.changed) {
+        totalReplaced += Number(t.changed) + Number(a.changed);
+        await db.updateOne('media', { id: item.id, hotelId }, {
+          title: t.value ?? item.title,
+          altText: a.value ?? item.altText,
+        });
+      }
+    }
+
+    for (const rev of reviews) {
+      const c = replaceAllTerms(rev.comment);
+      const r = replaceAllTerms(rev.response);
+      if (c.changed || r.changed) {
+        totalReplaced += Number(c.changed) + Number(r.changed);
+        await db.updateOne('reviews', { id: rev.id, hotelId }, {
+          comment: c.value ?? rev.comment,
+          response: r.value,
+        });
+      }
+    }
+
+    for (const auto of automations) {
+      const t = replaceAllTerms(auto.template);
+      if (t.changed && t.value) {
+        totalReplaced++;
+        await db.updateOne('automations', { id: auto.id, hotelId }, { template: t.value });
+      }
+    }
+
+    const changeParts: string[] = [];
+    if (syncResult.renamed) changeParts.push(`name "${syncResult.oldName}" → "${syncResult.newName}"`);
+    if (syncResult.cityChanged) changeParts.push(`city "${syncResult.oldCity}" → "${syncResult.newCity}"`);
+
+    await db.insertOne('auditLogs', {
+      id: `log-${crypto.randomUUID().slice(0, 8)}`,
+      hotelId,
+      actor: req.authUser?.name || 'Super Admin',
+      action: `Synced ${changeParts.join(' & ')} across entire website (${totalReplaced} updates)`,
+      module: 'Brand & Website Sync',
+      timestamp: now,
+    });
+  }
+
+  res.json({
+    hotel: updated,
+    renamed: syncResult.renamed,
+    cityChanged: syncResult.cityChanged,
+    replacedCount: totalReplaced,
+  });
 });
 
 // Publish Draft -> Live & Record Restorable Version Snapshot

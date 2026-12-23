@@ -218,10 +218,13 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   updateHotel: (hotelId: string, patch: Record<string, unknown>) =>
-    apiFetch<{ hotel: HotelBundle['hotel'] }>(`/api/admin/hotels/${hotelId}`, {
-      method: 'PATCH',
-      body: JSON.stringify(patch),
-    }),
+    apiFetch<{ hotel: HotelBundle['hotel']; renamed?: boolean; cityChanged?: boolean; replacedCount?: number }>(
+      `/api/admin/hotels/${hotelId}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      }
+    ),
   publishHotel: (hotelId: string, label?: string) =>
     apiFetch<{ hotel: HotelBundle['hotel']; version: HotelBundle['versions'][number] }>(
       `/api/admin/hotels/${hotelId}/publish`,

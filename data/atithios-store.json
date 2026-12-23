@@ -17,10 +17,10 @@
     {
       "id": "hotel-suryagarh-jaipur",
       "slug": "suryagarh-vilas-jaipur",
-      "name": "Suryagarh Vilas Jaipur",
+      "name": "Hotel Moonlight",
       "country": "India",
       "state": "Rajasthan",
-      "city": "Jaipur",
+      "city": "Pushkar",
       "region": "Aravalli Foothills & Pink City",
       "coordinates": {
         "lat": 26.9124,
@@ -30,7 +30,7 @@
       "style": "Rajputana Jharokha Palace",
       "targetAudience": "Luxury Heritage Travellers, Destination Weddings & Cultural Explorers",
       "designPersonality": "Regal sandstone warmth, architectural poise, poetic Rajputana hospitality",
-      "domain": "suryagarhvilas.atithios.in",
+      "domain": "moonlight.atithios.in",
       "subscriptionPlan": "Enterprise Multi-Property",
       "subscriptionStatus": "Active",
       "defaultLanguage": "en",
@@ -46,10 +46,10 @@
         "mr"
       ],
       "brand": {
-        "logoText": "Suryagarh Vilas Jaipur",
-        "tagline": "Jaipur, Rajasthan · Heritage Palace",
+        "logoText": "Hotel Moonlight",
+        "tagline": "Pushkar, Rajasthan · Heritage Palace",
         "phone": "+91 141 285 4900",
-        "email": "concierge@suryagarh-vilas-jaipur.in",
+        "email": "concierge@moonlight-pushkar.in",
         "whatsapp": "+91 98290 54900",
         "address": "Heritage Courtyard Road, Jaipur, Rajasthan 302001, India",
         "checkInTime": "14:00",
@@ -62,10 +62,10 @@
         }
       },
       "seo": {
-        "metaTitle": "Suryagarh Vilas Jaipur | Luxury Heritage Palace in Jaipur, Rajasthan",
+        "metaTitle": "Hotel Moonlight | Luxury Heritage Palace in Jaipur, Rajasthan",
         "metaDescription": "Step across carved sandstone courtyards where lantern-lit jharokhas and centuries-old Rajputana grace welcome you home.",
         "keywords": [
-          "Suryagarh Vilas Jaipur",
+          "Hotel Moonlight",
           "Jaipur",
           "Rajasthan",
           "Heritage Palace",
@@ -191,7 +191,7 @@
         {
           "slug": "home",
           "title": "Homepage",
-          "heroTitle": "Suryagarh Vilas Jaipur",
+          "heroTitle": "Hotel Moonlight",
           "heroSubtitle": "Jaipur, Rajasthan",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [
@@ -209,7 +209,7 @@
               "visible": true,
               "layout": "default",
               "spacing": "airy",
-              "title": "Suryagarh Vilas Jaipur",
+              "title": "Hotel Moonlight",
               "subtitle": "Jaipur, Rajasthan · Rajputana Heritage & Aravalli Hills",
               "body": "Step across carved sandstone courtyards where lantern-lit jharokhas and centuries-old Rajputana grace welcome you home.",
               "ctaLabel": "Reserve Your Stay",
@@ -234,7 +234,7 @@
               "spacing": "airy",
               "title": "A Living Sanctuary of Rajasthan Craftsmanship",
               "subtitle": "Heritage & Architecture",
-              "body": "Conceived around carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes, Suryagarh Vilas Jaipur pairs centuries-old local artistry with quiet contemporary luxury. Every courtyard, textile, and culinary ritual honors the living spirit of Jaipur.",
+              "body": "Conceived around carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes, Hotel Moonlight pairs centuries-old local artistry with quiet contemporary luxury. Every courtyard, textile, and culinary ritual honors the living spirit of Jaipur.",
               "ctaLabel": "Read Our Story",
               "ctaTarget": "about",
               "imageUrl": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg",
@@ -302,21 +302,21 @@
                 {
                   "title": "Sunset Jharokha High Tea",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "2.5 Hours · Twilight",
                   "imageUrl": "/src/assets/images/dining_royal_darbar_1798022350300.jpg"
                 },
                 {
                   "title": "Block-Print Atelier in Bagru",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "Half Day · Artisan Led",
                   "imageUrl": "/src/assets/images/suite_jharokha_courtyard_1798022349782.jpg"
                 },
                 {
                   "title": "Private Heritage Stepwell Dinner",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "Evening · Private",
                   "imageUrl": "/src/assets/images/experience_ayurveda_pool_1798022350469.jpg"
                 }
@@ -362,14 +362,14 @@
               "ctaLabel": "Subscribe"
             }
           ],
-          "seoTitle": "Homepage | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Jaipur, Rajasthan Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Homepage | Hotel Moonlight, Jaipur",
+          "seoDescription": "Jaipur, Rajasthan Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "about",
           "title": "About the Hotel",
-          "heroTitle": "The Story of Suryagarh Vilas Jaipur",
+          "heroTitle": "The Story of Hotel Moonlight",
           "heroSubtitle": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [
@@ -381,7 +381,7 @@
               "spacing": "airy",
               "title": "Architectural Provenance",
               "subtitle": "Rajputana Heritage & Aravalli Hills",
-              "body": "Suryagarh Vilas Jaipur celebrates carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes. Restored over four years with fourth-generation stone carvers, lime-plaster artisans, and regional textile weavers, the property balances museum-caliber craft with effortless modern comfort.",
+              "body": "Hotel Moonlight celebrates carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes. Restored over four years with fourth-generation stone carvers, lime-plaster artisans, and regional textile weavers, the property balances museum-caliber craft with effortless modern comfort.",
               "imageUrl": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg"
             },
             {
@@ -410,9 +410,9 @@
               ]
             }
           ],
-          "seoTitle": "About the Hotel | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "About the Hotel | Hotel Moonlight, Jaipur",
+          "seoDescription": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "rooms",
@@ -430,9 +430,9 @@
               "title": "All Accommodations"
             }
           ],
-          "seoTitle": "Rooms & Suites | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Hand-crafted interiors with bespoke textiles, sunlit alcoves, and serene courtyard views. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Rooms & Suites | Hotel Moonlight, Jaipur",
+          "seoDescription": "Hand-crafted interiors with bespoke textiles, sunlit alcoves, and serene courtyard views. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "room-details",
@@ -441,9 +441,9 @@
           "heroSubtitle": "Detailed amenities, floor area, seasonal tariffs, and instant availability.",
           "heroImage": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg",
           "sections": [],
-          "seoTitle": "Room Details | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Detailed amenities, floor area, seasonal tariffs, and instant availability. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Room Details | Hotel Moonlight, Jaipur",
+          "seoDescription": "Detailed amenities, floor area, seasonal tariffs, and instant availability. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "booking",
@@ -452,9 +452,9 @@
           "heroSubtitle": "Best direct rate guarantee with instant atomic inventory confirmation.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Booking Page | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Best direct rate guarantee with instant atomic inventory confirmation. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Booking Page | Hotel Moonlight, Jaipur",
+          "seoDescription": "Best direct rate guarantee with instant atomic inventory confirmation. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "dining",
@@ -463,9 +463,9 @@
           "heroSubtitle": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus.",
           "heroImage": "/src/assets/images/dining_royal_darbar_1798022350300.jpg",
           "sections": [],
-          "seoTitle": "Dining & Restaurants | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Dining & Restaurants | Hotel Moonlight, Jaipur",
+          "seoDescription": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "facilities",
@@ -505,9 +505,9 @@
               ]
             }
           ],
-          "seoTitle": "Facilities & Amenities | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Heated courtyard pool, Ayurveda pavilion, library lounge, and curated concierge services. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Facilities & Amenities | Hotel Moonlight, Jaipur",
+          "seoDescription": "Heated courtyard pool, Ayurveda pavilion, library lounge, and curated concierge services. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "experiences",
@@ -545,9 +545,9 @@
               ]
             }
           ],
-          "seoTitle": "Experiences & Activities | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Private artisan encounters, culinary masterclasses, and heritage trails across Jaipur. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Experiences & Activities | Hotel Moonlight, Jaipur",
+          "seoDescription": "Private artisan encounters, culinary masterclasses, and heritage trails across Jaipur. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "attractions",
@@ -565,9 +565,9 @@
               "title": "Nearby Landmarks in Jaipur"
             }
           ],
-          "seoTitle": "Local Attractions | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Live interactive Google Map and AI-grounded neighborhood guide for monuments, crafts, and walks. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Local Attractions | Hotel Moonlight, Jaipur",
+          "seoDescription": "Live interactive Google Map and AI-grounded neighborhood guide for monuments, crafts, and walks. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "gallery",
@@ -585,9 +585,9 @@
               "title": "Property Gallery"
             }
           ],
-          "seoTitle": "Gallery | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Photography, regional motifs, and interactive 3D architectural study of the property. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Gallery | Hotel Moonlight, Jaipur",
+          "seoDescription": "Photography, regional motifs, and interactive 3D architectural study of the property. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "offers",
@@ -605,9 +605,9 @@
               "title": "Active Packages"
             }
           ],
-          "seoTitle": "Offers & Packages | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Exclusive privileges for direct bookings, extended escapes, and celebrations. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Offers & Packages | Hotel Moonlight, Jaipur",
+          "seoDescription": "Exclusive privileges for direct bookings, extended escapes, and celebrations. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "weddings",
@@ -642,9 +642,9 @@
               ]
             }
           ],
-          "seoTitle": "Weddings & Events | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Lantern-lit courtyards, private palace buyouts, and bespoke regional culinary choreography. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Weddings & Events | Hotel Moonlight, Jaipur",
+          "seoDescription": "Lantern-lit courtyards, private palace buyouts, and bespoke regional culinary choreography. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "conferences",
@@ -674,9 +674,9 @@
               ]
             }
           ],
-          "seoTitle": "Conferences & Meetings | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Quiet high-speed boardrooms paired with restorative off-site hospitality. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Conferences & Meetings | Hotel Moonlight, Jaipur",
+          "seoDescription": "Quiet high-speed boardrooms paired with restorative off-site hospitality. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "journal",
@@ -711,9 +711,9 @@
               ]
             }
           ],
-          "seoTitle": "Blog / Travel Journal | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Stories of architecture, seasonal festivals, textiles, and slow travel across Rajasthan. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Blog / Travel Journal | Hotel Moonlight, Jaipur",
+          "seoDescription": "Stories of architecture, seasonal festivals, textiles, and slow travel across Rajasthan. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "contact",
@@ -722,9 +722,9 @@
           "heroSubtitle": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Contact Us | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Contact Us | Hotel Moonlight, Jaipur",
+          "seoDescription": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "faqs",
@@ -760,9 +760,9 @@
               ]
             }
           ],
-          "seoTitle": "FAQs | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Check-in timings, airport transfers, dining preferences, and cancellation clarity. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "FAQs | Hotel Moonlight, Jaipur",
+          "seoDescription": "Check-in timings, airport transfers, dining preferences, and cancellation clarity. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "booking-confirmation",
@@ -771,9 +771,9 @@
           "heroSubtitle": "Your itinerary summary, verified payment status, and downloadable GST tax invoice.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Booking Confirmation | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Your itinerary summary, verified payment status, and downloadable GST tax invoice. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Booking Confirmation | Hotel Moonlight, Jaipur",
+          "seoDescription": "Your itinerary summary, verified payment status, and downloadable GST tax invoice. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "cancellation-policy",
@@ -792,9 +792,9 @@
               "body": "Reservations cancelled 72 hours or more before 2:00 PM on the check-in date receive a 100% refund to the original payment method within 5 business days. Cancellations within 72 hours incur a one-night retention charge. Peak festival blackout dates (Diwali, Christmas, New Year) require 14 days advance notice for full refunds."
             }
           ],
-          "seoTitle": "Cancellation Policy | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Transparent, guest-friendly modification and refund guidelines. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Cancellation Policy | Hotel Moonlight, Jaipur",
+          "seoDescription": "Transparent, guest-friendly modification and refund guidelines. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "privacy-policy",
@@ -813,9 +813,9 @@
               "body": "We collect only the guest contact, stay preference, and statutory identification details necessary to fulfill hospitality reservations and comply with Indian hospitality regulations. Payment processing is handled via verified PCI-DSS compliant gateways; we never sell guest records to third parties. Interactive map features incorporate Google Maps Platform services subject to Google Maps End User Terms and Privacy Policy."
             }
           ],
-          "seoTitle": "Privacy Policy | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "How we safeguard guest profiles, ID verification records, and payment data. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Privacy Policy | Hotel Moonlight, Jaipur",
+          "seoDescription": "How we safeguard guest profiles, ID verification records, and payment data. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         },
         {
           "slug": "terms",
@@ -834,16 +834,16 @@
               "body": "All resident guests are required to present valid government-issued photo identification (Aadhaar, Passport, Driving License, or Voter ID) at check-in. Tariffs are quoted in Indian Rupees (INR) exclusive of applicable GST slabs (12% up to ₹7,500; 18% above ₹7,500). Quiet courtyard hours are observed after 10:30 PM for the comfort of all guests."
             }
           ],
-          "seoTitle": "Terms & Conditions | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "House guidelines, statutory ID requirements, and hospitality terms. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Terms & Conditions | Hotel Moonlight, Jaipur",
+          "seoDescription": "House guidelines, statutory ID requirements, and hospitality terms. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.629Z"
         }
       ],
       "draftPages": [
         {
           "slug": "home",
           "title": "Homepage",
-          "heroTitle": "Suryagarh Vilas Jaipur",
+          "heroTitle": "Hotel Moonlight",
           "heroSubtitle": "Jaipur, Rajasthan",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [
@@ -861,7 +861,7 @@
               "visible": true,
               "layout": "default",
               "spacing": "airy",
-              "title": "Suryagarh Vilas Jaipur",
+              "title": "Hotel Moonlight",
               "subtitle": "Jaipur, Rajasthan · Rajputana Heritage & Aravalli Hills",
               "body": "Step across carved sandstone courtyards where lantern-lit jharokhas and centuries-old Rajputana grace welcome you home.",
               "ctaLabel": "Reserve Your Stay",
@@ -886,7 +886,7 @@
               "spacing": "airy",
               "title": "A Living Sanctuary of Rajasthan Craftsmanship",
               "subtitle": "Heritage & Architecture",
-              "body": "Conceived around carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes, Suryagarh Vilas Jaipur pairs centuries-old local artistry with quiet contemporary luxury. Every courtyard, textile, and culinary ritual honors the living spirit of Jaipur.",
+              "body": "Conceived around carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes, Hotel Moonlight pairs centuries-old local artistry with quiet contemporary luxury. Every courtyard, textile, and culinary ritual honors the living spirit of Jaipur.",
               "ctaLabel": "Read Our Story",
               "ctaTarget": "about",
               "imageUrl": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg",
@@ -954,21 +954,21 @@
                 {
                   "title": "Sunset Jharokha High Tea",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "2.5 Hours · Twilight",
                   "imageUrl": "/src/assets/images/dining_royal_darbar_1798022350300.jpg"
                 },
                 {
                   "title": "Block-Print Atelier in Bagru",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "Half Day · Artisan Led",
                   "imageUrl": "/src/assets/images/suite_jharokha_courtyard_1798022349782.jpg"
                 },
                 {
                   "title": "Private Heritage Stepwell Dinner",
                   "subtitle": "Curated by our Rajasthan Concierge",
-                  "description": "Private small-group immersion designed exclusively for resident guests of Suryagarh Vilas Jaipur, complete with heritage storytelling and refreshments.",
+                  "description": "Private small-group immersion designed exclusively for resident guests of Hotel Moonlight, complete with heritage storytelling and refreshments.",
                   "meta": "Evening · Private",
                   "imageUrl": "/src/assets/images/experience_ayurveda_pool_1798022350469.jpg"
                 }
@@ -1014,14 +1014,14 @@
               "ctaLabel": "Subscribe"
             }
           ],
-          "seoTitle": "Homepage | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Jaipur, Rajasthan Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Homepage | Hotel Moonlight, Jaipur",
+          "seoDescription": "Jaipur, Rajasthan Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "about",
           "title": "About the Hotel",
-          "heroTitle": "The Story of Suryagarh Vilas Jaipur",
+          "heroTitle": "The Story of Hotel Moonlight",
           "heroSubtitle": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [
@@ -1033,7 +1033,7 @@
               "spacing": "airy",
               "title": "Architectural Provenance",
               "subtitle": "Rajputana Heritage & Aravalli Hills",
-              "body": "Suryagarh Vilas Jaipur celebrates carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes. Restored over four years with fourth-generation stone carvers, lime-plaster artisans, and regional textile weavers, the property balances museum-caliber craft with effortless modern comfort.",
+              "body": "Hotel Moonlight celebrates carved jodhpur sandstone jharokhas, scalloped cusped arches, courtyard baoris, and chhatri domes. Restored over four years with fourth-generation stone carvers, lime-plaster artisans, and regional textile weavers, the property balances museum-caliber craft with effortless modern comfort.",
               "imageUrl": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg"
             },
             {
@@ -1062,9 +1062,9 @@
               ]
             }
           ],
-          "seoTitle": "About the Hotel | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "About the Hotel | Hotel Moonlight, Jaipur",
+          "seoDescription": "Restored Rajasthan architectural heritage crafted for unhurried contemporary stays. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "rooms",
@@ -1082,9 +1082,9 @@
               "title": "All Accommodations"
             }
           ],
-          "seoTitle": "Rooms & Suites | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Hand-crafted interiors with bespoke textiles, sunlit alcoves, and serene courtyard views. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Rooms & Suites | Hotel Moonlight, Jaipur",
+          "seoDescription": "Hand-crafted interiors with bespoke textiles, sunlit alcoves, and serene courtyard views. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "room-details",
@@ -1093,9 +1093,9 @@
           "heroSubtitle": "Detailed amenities, floor area, seasonal tariffs, and instant availability.",
           "heroImage": "/src/assets/images/suite_maharaja_jaipur_1798022348118.jpg",
           "sections": [],
-          "seoTitle": "Room Details | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Detailed amenities, floor area, seasonal tariffs, and instant availability. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Room Details | Hotel Moonlight, Jaipur",
+          "seoDescription": "Detailed amenities, floor area, seasonal tariffs, and instant availability. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "booking",
@@ -1104,9 +1104,9 @@
           "heroSubtitle": "Best direct rate guarantee with instant atomic inventory confirmation.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Booking Page | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Best direct rate guarantee with instant atomic inventory confirmation. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Booking Page | Hotel Moonlight, Jaipur",
+          "seoDescription": "Best direct rate guarantee with instant atomic inventory confirmation. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "dining",
@@ -1115,9 +1115,9 @@
           "heroSubtitle": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus.",
           "heroImage": "/src/assets/images/dining_royal_darbar_1798022350300.jpg",
           "sections": [],
-          "seoTitle": "Dining & Restaurants | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Dining & Restaurants | Hotel Moonlight, Jaipur",
+          "seoDescription": "Heirloom regional recipes, open-air candlelit courtyards, and seasonal tasting menus. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "facilities",
@@ -1157,9 +1157,9 @@
               ]
             }
           ],
-          "seoTitle": "Facilities & Amenities | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Heated courtyard pool, Ayurveda pavilion, library lounge, and curated concierge services. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Facilities & Amenities | Hotel Moonlight, Jaipur",
+          "seoDescription": "Heated courtyard pool, Ayurveda pavilion, library lounge, and curated concierge services. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "experiences",
@@ -1197,9 +1197,9 @@
               ]
             }
           ],
-          "seoTitle": "Experiences & Activities | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Private artisan encounters, culinary masterclasses, and heritage trails across Jaipur. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Experiences & Activities | Hotel Moonlight, Jaipur",
+          "seoDescription": "Private artisan encounters, culinary masterclasses, and heritage trails across Jaipur. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "attractions",
@@ -1217,9 +1217,9 @@
               "title": "Nearby Landmarks in Jaipur"
             }
           ],
-          "seoTitle": "Local Attractions | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Live interactive Google Map and AI-grounded neighborhood guide for monuments, crafts, and walks. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Local Attractions | Hotel Moonlight, Jaipur",
+          "seoDescription": "Live interactive Google Map and AI-grounded neighborhood guide for monuments, crafts, and walks. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "gallery",
@@ -1237,9 +1237,9 @@
               "title": "Property Gallery"
             }
           ],
-          "seoTitle": "Gallery | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Photography, regional motifs, and interactive 3D architectural study of the property. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Gallery | Hotel Moonlight, Jaipur",
+          "seoDescription": "Photography, regional motifs, and interactive 3D architectural study of the property. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "offers",
@@ -1257,9 +1257,9 @@
               "title": "Active Packages"
             }
           ],
-          "seoTitle": "Offers & Packages | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Exclusive privileges for direct bookings, extended escapes, and celebrations. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Offers & Packages | Hotel Moonlight, Jaipur",
+          "seoDescription": "Exclusive privileges for direct bookings, extended escapes, and celebrations. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "weddings",
@@ -1294,9 +1294,9 @@
               ]
             }
           ],
-          "seoTitle": "Weddings & Events | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Lantern-lit courtyards, private palace buyouts, and bespoke regional culinary choreography. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Weddings & Events | Hotel Moonlight, Jaipur",
+          "seoDescription": "Lantern-lit courtyards, private palace buyouts, and bespoke regional culinary choreography. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "conferences",
@@ -1326,9 +1326,9 @@
               ]
             }
           ],
-          "seoTitle": "Conferences & Meetings | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Quiet high-speed boardrooms paired with restorative off-site hospitality. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Conferences & Meetings | Hotel Moonlight, Jaipur",
+          "seoDescription": "Quiet high-speed boardrooms paired with restorative off-site hospitality. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "journal",
@@ -1363,9 +1363,9 @@
               ]
             }
           ],
-          "seoTitle": "Blog / Travel Journal | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Stories of architecture, seasonal festivals, textiles, and slow travel across Rajasthan. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Blog / Travel Journal | Hotel Moonlight, Jaipur",
+          "seoDescription": "Stories of architecture, seasonal festivals, textiles, and slow travel across Rajasthan. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "contact",
@@ -1374,9 +1374,9 @@
           "heroSubtitle": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Contact Us | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Contact Us | Hotel Moonlight, Jaipur",
+          "seoDescription": "Reach our hospitality team directly for stays, weddings, corporate retreats, or private transfers. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "faqs",
@@ -1412,9 +1412,9 @@
               ]
             }
           ],
-          "seoTitle": "FAQs | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Check-in timings, airport transfers, dining preferences, and cancellation clarity. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "FAQs | Hotel Moonlight, Jaipur",
+          "seoDescription": "Check-in timings, airport transfers, dining preferences, and cancellation clarity. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "booking-confirmation",
@@ -1423,9 +1423,9 @@
           "heroSubtitle": "Your itinerary summary, verified payment status, and downloadable GST tax invoice.",
           "heroImage": "/src/assets/images/hero_rajasthan_palace_1798022347405.jpg",
           "sections": [],
-          "seoTitle": "Booking Confirmation | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Your itinerary summary, verified payment status, and downloadable GST tax invoice. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Booking Confirmation | Hotel Moonlight, Jaipur",
+          "seoDescription": "Your itinerary summary, verified payment status, and downloadable GST tax invoice. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "cancellation-policy",
@@ -1444,9 +1444,9 @@
               "body": "Reservations cancelled 72 hours or more before 2:00 PM on the check-in date receive a 100% refund to the original payment method within 5 business days. Cancellations within 72 hours incur a one-night retention charge. Peak festival blackout dates (Diwali, Christmas, New Year) require 14 days advance notice for full refunds."
             }
           ],
-          "seoTitle": "Cancellation Policy | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "Transparent, guest-friendly modification and refund guidelines. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Cancellation Policy | Hotel Moonlight, Jaipur",
+          "seoDescription": "Transparent, guest-friendly modification and refund guidelines. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "privacy-policy",
@@ -1465,9 +1465,9 @@
               "body": "We collect only the guest contact, stay preference, and statutory identification details necessary to fulfill hospitality reservations and comply with Indian hospitality regulations. Payment processing is handled via verified PCI-DSS compliant gateways; we never sell guest records to third parties. Interactive map features incorporate Google Maps Platform services subject to Google Maps End User Terms and Privacy Policy."
             }
           ],
-          "seoTitle": "Privacy Policy | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "How we safeguard guest profiles, ID verification records, and payment data. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Privacy Policy | Hotel Moonlight, Jaipur",
+          "seoDescription": "How we safeguard guest profiles, ID verification records, and payment data. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         },
         {
           "slug": "terms",
@@ -1486,14 +1486,14 @@
               "body": "All resident guests are required to present valid government-issued photo identification (Aadhaar, Passport, Driving License, or Voter ID) at check-in. Tariffs are quoted in Indian Rupees (INR) exclusive of applicable GST slabs (12% up to ₹7,500; 18% above ₹7,500). Quiet courtyard hours are observed after 10:30 PM for the comfort of all guests."
             }
           ],
-          "seoTitle": "Terms & Conditions | Suryagarh Vilas Jaipur, Jaipur",
-          "seoDescription": "House guidelines, statutory ID requirements, and hospitality terms. Experience Suryagarh Vilas Jaipur in Jaipur, Rajasthan.",
-          "updatedAt": "2026-12-23T11:30:54.993Z"
+          "seoTitle": "Terms & Conditions | Hotel Moonlight, Jaipur",
+          "seoDescription": "House guidelines, statutory ID requirements, and hospitality terms. Experience Hotel Moonlight in Jaipur, Rajasthan.",
+          "updatedAt": "2026-12-23T12:27:55.630Z"
         }
       ],
       "customTranslations": {},
       "createdAt": "2026-12-23T11:30:54.992Z",
-      "updatedAt": "2026-12-23T11:30:54.992Z"
+      "updatedAt": "2026-12-23T12:44:34.443Z"
     },
     {
       "id": "hotel-kumarakom-kerala",
@@ -11011,6 +11011,14 @@
       "action": "Published website live: Page Builder · /home updated",
       "module": "Website Studio",
       "timestamp": "2026-12-23T11:39:43.301Z"
+    },
+    {
+      "id": "log-c1889df8",
+      "hotelId": "hotel-suryagarh-jaipur",
+      "actor": "Kartik",
+      "action": "Renamed hotel from \"Suryagarh Vilas Jaipur\" to \"Hotel Moonlight\" across entire website (51 updates)",
+      "module": "Brand & Website Sync",
+      "timestamp": "2026-12-23T12:27:55.631Z"
     }
   ]
 }
