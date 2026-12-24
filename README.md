@@ -120,7 +120,7 @@ Copy `.env.example` to `.env`. External services are optional unless their corre
 
 ## Available Commands
 
-| Command | Description |
+| Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the full-stack Express and Vite development server |
 | `npm run build` | Build the optimized frontend into `dist/` |

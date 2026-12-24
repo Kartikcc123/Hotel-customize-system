@@ -99,7 +99,9 @@ class PlatformDatabase {
   private bookingLockQueue: Promise<unknown> = Promise.resolve();
 
   constructor() {
-    const dataDir = path.resolve(process.cwd(), 'data');
+    const dataDir = process.env.VERCEL
+      ? path.resolve('/tmp', 'atithios-data')
+      : path.resolve(process.cwd(), 'data');
     this.storeFilePath = path.resolve(dataDir, 'atithios-store.json');
     this.localState = this.createEmptyState();
   }

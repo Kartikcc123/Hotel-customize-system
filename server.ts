@@ -3,7 +3,6 @@ import crypto from 'crypto';
 import path from 'path';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
 import { db, enumerateStayDates, stripMongoOperators } from './server/db';
 import {
@@ -1223,13 +1222,14 @@ app.get('/api/ai/deep-research/:interactionId', requireAuth, async (req, res) =>
 });
 
 // =========================================================================
-// 5. SERVER BOOTSTRAP (Vite Dev Middleware or Production Static)
+// 5. SERVER BOOTSTRAP (Vite Dev Middleware, Render/Node, or Vercel Serverless)
 // =========================================================================
 async function startServer() {
   await db.init();
   const port = Number(process.env.PORT || 3000);
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1248,7 +1248,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('[AtithiOS] Fatal boot error:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('[AtithiOS] Fatal boot error:', err);
+    process.exit(1);
+  });
+}
+
+export default app;
